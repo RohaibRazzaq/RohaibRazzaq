@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="184" viewBox="0 0 412 184" fill="none" role="img" aria-label="AutomatedBot — AUTOMATION · PIPELINE">
+  <defs>
+    <linearGradient id="bg_automatedbot_light" x1="0" y1="0" x2="412" y2="184" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f8fbff"/>
+      <stop offset="100%" stop-color="#eefaf6"/>
+    </linearGradient>
+    <radialGradient id="glow_automatedbot_light" cx="85%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#f8fbff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clip_automatedbot_light">
+      <rect x="0.5" y="0.5" width="411" height="183" rx="13"/>
+    </clipPath>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+      .pipe { stroke-dasharray: 16 70; animation: pipeRun 3s linear infinite; }
+      .gear-dot { animation: dotStep 2.4s ease-in-out infinite; }
+      @keyframes pipeRun {
+        from { stroke-dashoffset: 86; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes dotStep {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pipe, .gear-dot { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#clip_automatedbot_light)">
+    <rect x="0.5" y="0.5" width="411" height="183" rx="13" fill="url(#bg_automatedbot_light)"/>
+    <rect x="0" y="0" width="412" height="184" fill="url(#glow_automatedbot_light)"/>
+
+    <!-- Eyebrow -->
+    <circle cx="24" cy="27" r="3" fill="#4f46e5"/>
+    <text x="33" y="30" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#4f46e5">AUTOMATION · PIPELINE</text>
+
+    <!-- Title -->
+    <text x="20" y="61" class="sans" font-size="22" font-weight="700" letter-spacing="-0.3" fill="#1e293b">AutomatedBot</text>
+
+    <!-- Bespoke Visual Motif -->
+
+    <path d="M 308 32 L 344 32 L 344 58 L 382 58" stroke="#0284c7" stroke-opacity="0.25" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+    <path class="pipe" d="M 308 32 L 344 32 L 344 58 L 382 58" stroke="#059669" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="298" y="24" width="18" height="16" rx="4" fill="#f8fbff" stroke="#0284c7" stroke-width="1.5"/>
+    <rect x="335" y="38" width="18" height="16" rx="4" fill="#f8fbff" stroke="#4f46e5" stroke-width="1.5"/>
+    <rect x="372" y="50" width="18" height="16" rx="4" fill="#f8fbff" stroke="#059669" stroke-width="1.5"/>
+    <circle class="gear-dot" cx="307" cy="32" r="2.5" fill="#0284c7"/>
+    <circle class="gear-dot" cx="344" cy="46" r="2.5" fill="#4f46e5"/>
+    <circle class="gear-dot" cx="381" cy="58" r="2.5" fill="#059669"/>
+
+    <!-- Description -->
+    <text x="20" y="95" class="sans" font-size="11.6" fill="#475569">Python multi-channel automation &amp; scraping</text>
+    <text x="20" y="112" class="sans" font-size="11.6" fill="#475569">workflow with session auth management,</text>
+    <text x="20" y="129" class="sans" font-size="11.6" fill="#475569">channel config &amp; structured DB persistence.</text>
+
+    <!-- Tech Pills -->
+    <rect x="20.0" y="148" width="50.8" height="21" rx="6" fill="#eaf2fa" stroke="#c5d7ea" stroke-width="1"/><text x="45.4" y="162" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#1e293b">Python</text>
+    <rect x="76.8" y="148" width="74.0" height="21" rx="6" fill="#eaf2fa" stroke="#c5d7ea" stroke-width="1"/><text x="113.8" y="162" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#1e293b">Automation</text>
+    <rect x="156.8" y="148" width="39.2" height="21" rx="6" fill="#eaf2fa" stroke="#c5d7ea" stroke-width="1"/><text x="176.4" y="162" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#1e293b">Auth</text>
+    <rect x="202.0" y="148" width="50.8" height="21" rx="6" fill="#eaf2fa" stroke="#c5d7ea" stroke-width="1"/><text x="227.4" y="162" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#1e293b">SQLite</text>
+
+    <!-- Corner Link Arrow -->
+    <text x="392" y="163" text-anchor="end" class="sans" font-size="14" font-weight="600" fill="#0284c7" fill-opacity="0.9">&#8599;</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="411" height="183" rx="13" stroke="#d4e2f0" stroke-width="1"/>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="184" viewBox="0 0 412 184" fill="none" role="img" aria-label="Beacon Payments — MULTI-BRANCH · FINTECH">
+  <defs>
+    <linearGradient id="bg_beacon_dark" x1="0" y1="0" x2="412" y2="184" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#111c2b"/>
+    </linearGradient>
+    <radialGradient id="glow_beacon_dark" cx="85%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clip_beacon_dark">
+      <rect x="0.5" y="0.5" width="411" height="183" rx="13"/>
+    </clipPath>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+      .tx-flow { stroke-dasharray: 18 80; animation: txMove 3.2s linear infinite; }
+      .hub { animation: hubPulse 2.8s ease-in-out infinite; transform-origin: 355px 48px; }
+      @keyframes txMove {
+        from { stroke-dashoffset: 98; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes hubPulse {
+        0%, 100% { opacity: 0.85; transform: scale(1); }
+        50% { opacity: 0.25; transform: scale(1.3); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tx-flow, .hub { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#clip_beacon_dark)">
+    <rect x="0.5" y="0.5" width="411" height="183" rx="13" fill="url(#bg_beacon_dark)"/>
+    <rect x="0" y="0" width="412" height="184" fill="url(#glow_beacon_dark)"/>
+
+    <!-- Eyebrow -->
+    <circle cx="24" cy="27" r="3" fill="#34d399"/>
+    <text x="33" y="30" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#34d399">MULTI-BRANCH · FINTECH</text>
+
+    <!-- Title -->
+    <text x="20" y="61" class="sans" font-size="22" font-weight="700" letter-spacing="-0.3" fill="#e6edf3">Beacon Payments</text>
+
+    <!-- Bespoke Visual Motif -->
+
+    <path d="M 310 34 Q 332 42 355 48" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.4" fill="none"/>
+    <path d="M 310 64 Q 332 56 355 48" stroke="#34d399" stroke-opacity="0.35" stroke-width="1.4" fill="none"/>
+    <path d="M 355 48 L 386 48" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.4"/>
+    <path class="tx-flow" d="M 310 34 Q 332 42 355 48 L 386 48" stroke="#38bdf8" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="310" cy="34" r="4" fill="#0d1117" stroke="#38bdf8" stroke-width="1.6"/>
+    <circle cx="310" cy="64" r="4" fill="#0d1117" stroke="#34d399" stroke-width="1.6"/>
+    <circle cx="386" cy="48" r="4.5" fill="#0d1117" stroke="#34d399" stroke-width="1.8"/>
+    <circle class="hub" cx="355" cy="48" r="11" stroke="#34d399" stroke-width="1.1" fill="none"/>
+    <circle cx="355" cy="48" r="6" fill="#0d1117" stroke="#34d399" stroke-width="2"/>
+
+    <!-- Description -->
+    <text x="20" y="95" class="sans" font-size="11.6" fill="#94a3b8">Real-time multi-branch payment confirmation &amp;</text>
+    <text x="20" y="112" class="sans" font-size="11.6" fill="#94a3b8">reconciliation platform with FastAPI cashier</text>
+    <text x="20" y="129" class="sans" font-size="11.6" fill="#94a3b8">portal, PostgreSQL safety &amp; zero drift.</text>
+
+    <!-- Tech Pills -->
+    <rect x="20.0" y="148" width="50.8" height="21" rx="6" fill="#141e2e" stroke="#26354a" stroke-width="1"/><text x="45.4" y="162" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#e6edf3">Python</text>
+    <rect x="76.8" y="148" width="56.6" height="21" rx="6" fill="#141e2e" stroke="#26354a" stroke-width="1"/><text x="105.1" y="162" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#e6edf3">FastAPI</text>
+    <rect x="139.4" y="148" width="74.0" height="21" rx="6" fill="#141e2e" stroke="#26354a" stroke-width="1"/><text x="176.4" y="162" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#e6edf3">PostgreSQL</text>
+    <rect x="219.4" y="148" width="36.0" height="21" rx="6" fill="#141e2e" stroke="#26354a" stroke-width="1"/><text x="237.4" y="162" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#e6edf3">SSE</text>
+    <rect x="261.4" y="148" width="50.8" height="21" rx="6" fill="#141e2e" stroke="#26354a" stroke-width="1"/><text x="286.8" y="162" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#e6edf3">Docker</text>
+
+    <!-- Corner Link Arrow -->
+    <text x="392" y="163" text-anchor="end" class="sans" font-size="14" font-weight="600" fill="#38bdf8" fill-opacity="0.85">&#8599;</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="411" height="183" rx="13" stroke="#233042" stroke-width="1"/>
+</svg>
