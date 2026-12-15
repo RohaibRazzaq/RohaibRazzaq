@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """
-Generate dual-theme private project showcase cards, combined public+private
-engineering overview SVGs, and refresh all-repo Top Languages SVGs.
+Generate dual-theme Tokyo Night Bento SVGs for:
+1. Priority #1 Private & Production Systems cards (live commit counts).
+2. Priority #2 Open-Source Contribution cards (live upstream star counts).
+3. Combined Public + Private Engineering Overview card.
+4. All-repo Top Languages chart (via generate_top_langs).
 """
 
 from __future__ import annotations
 
-import os
+import json
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -16,7 +19,14 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from scripts.generate_top_langs import generate_top_langs_svgs, get_token, post_graphql
-from scripts.palette import PALETTES, render_pills, xml_text
+from scripts.palette import (
+    PALETTES,
+    render_arrow_glyph,
+    render_lock_glyph,
+    render_pills,
+    render_star_glyph,
+    xml_text,
+)
 
 USERNAME = "RohaibRazzaq"
 
@@ -25,33 +35,39 @@ PRIVATE_CARDS = [
         "slug": "priv-getting-backlinks",
         "repo": "RohaibRazzaq/getting-backlinks",
         "title": "getting-backlinks",
-        "eyebrow": "OUTREACH · ENGINE",
-        "badge_accent": "primary",
+        "width": 496,
+        "height": 196,
+        "short_badge": False,
+        "badge_accent": "pink",
         "desc_lines": (
             "Multi-property outreach & lead-mining engine",
             "with CSV/Drive campaigns, ContactOut, Upwork",
             "& GitHub lead mining, AI copy & reply inbox.",
         ),
-        "pills": ["Python", "TypeScript", "PL/pgSQL", "Outreach"],
+        "pills": ["Python", "TypeScript", "PL/pgSQL", "Outreach", "AI Copy"],
     },
     {
         "slug": "priv-bgt-prismcart",
         "repo": "RohaibRazzaq/BGT-PrismCart",
         "title": "BGT-PrismCart",
-        "eyebrow": "MOBILE · E-COMMERCE",
+        "width": 308,
+        "height": 196,
+        "short_badge": True,
         "badge_accent": "secondary",
         "desc_lines": (
-            "Flutter & Firebase retail store platform with",
-            "customer storefront, super-admin console, and",
-            "E-Robo AI assistant with Urdu voice shopping.",
+            "Flutter & Firebase retail app",
+            "with admin console & E-Robo",
+            "AI assistant + Urdu voice.",
         ),
-        "pills": ["Flutter", "Dart", "Firebase", "AI Chat"],
+        "pills": ["Flutter", "Dart", "Firebase"],
     },
     {
         "slug": "priv-saferweb-automation",
         "repo": "RohaibRazzaq/SaferWeb-Automation",
         "title": "SaferWeb-Automation",
-        "eyebrow": "DESKTOP · AUTOMATION",
+        "width": 412,
+        "height": 184,
+        "short_badge": False,
         "badge_accent": "tertiary",
         "desc_lines": (
             "Windows desktop campaign dashboard built for",
@@ -64,7 +80,9 @@ PRIVATE_CARDS = [
         "slug": "priv-relay-ai-browser",
         "repo": "RohaibRazzaq/relay-Ai-automation-browser",
         "title": "relay-Ai-automation-browser",
-        "eyebrow": "AI · API GATEWAY",
+        "width": 412,
+        "height": 184,
+        "short_badge": False,
         "badge_accent": "primary",
         "desc_lines": (
             "Unified async API gateway bridging web AI",
@@ -72,6 +90,99 @@ PRIVATE_CARDS = [
             "with dynamic model selection & file uploads.",
         ),
         "pills": ["Python", "Async API", "Browser", "LLMs"],
+    },
+]
+
+OSS_CONTRIB_CARDS = [
+    {
+        "slug": "oss-agent-security",
+        "repo": "solongate/agent-security",
+        "title": "agent-security",
+        "lang": "GO",
+        "width": 448,
+        "height": 172,
+        "badge_accent": "primary",
+        "desc_lines": (
+            "Local-first security gateway for AI coding",
+            "agents. Extracted concurrency-safe atomic",
+            "tui.NextToken() across live, audit & panels.",
+        ),
+        "pills": ["Go", "Security", "TUI", "Atomic Fix"],
+    },
+    {
+        "slug": "oss-hookdeck-cli",
+        "repo": "hookdeck/hookdeck-cli",
+        "title": "hookdeck-cli",
+        "lang": "GO",
+        "width": 356,
+        "height": 172,
+        "badge_accent": "secondary",
+        "desc_lines": (
+            "Webhook & Event Gateway CLI. Refactored",
+            "JSON response handling across 21 files",
+            "and fixed unchecked session errors.",
+        ),
+        "pills": ["Go", "CLI", "Webhooks"],
+    },
+    {
+        "slug": "oss-corvus",
+        "repo": "corvus-gateway/corvus",
+        "title": "corvus",
+        "lang": "GO",
+        "width": 356,
+        "height": 172,
+        "badge_accent": "tertiary",
+        "desc_lines": (
+            "Self-hosted reverse proxy & WAF. Added",
+            "strict SAN/IPv6 host validation & slog",
+            "warnings for CORVUS_ADMIN_HOSTS.",
+        ),
+        "pills": ["Go", "WAF", "Proxy", "TLS"],
+    },
+    {
+        "slug": "oss-glide",
+        "repo": "SrivarsanK/Glide",
+        "title": "Glide",
+        "lang": "TS",
+        "width": 448,
+        "height": 172,
+        "badge_accent": "green",
+        "desc_lines": (
+            "Local visual editor & 18-tool MCP server for",
+            "Vite & Next.js. Extended setup verifier for",
+            "Next.js, Astro, Node >=22.22 & .gitignore.",
+        ),
+        "pills": ["TypeScript", "Next.js", "MCP", "Vitest"],
+    },
+    {
+        "slug": "oss-backlot",
+        "repo": "brekkylab/backlot",
+        "title": "backlot",
+        "lang": "PYTHON",
+        "width": 412,
+        "height": 172,
+        "badge_accent": "primary",
+        "desc_lines": (
+            "Enterprise SaaS API emulator. Implemented",
+            "Confluence comment content/{id} routing,",
+            "parent-title naming & ACL checks.",
+        ),
+        "pills": ["Python", "FastAPI", "ACL", "pytest"],
+    },
+    {
+        "slug": "oss-go-magnetar",
+        "repo": "wmentor/go-magnetar",
+        "title": "go-magnetar",
+        "lang": "GO",
+        "width": 412,
+        "height": 172,
+        "badge_accent": "pink",
+        "desc_lines": (
+            "Multi-agent AI dev binary. Hardened",
+            "IsSafePath against '..' parent traversal,",
+            "Windows paths & escaping symlinks.",
+        ),
+        "pills": ["Go", "Security", "Symlinks"],
     },
 ]
 
@@ -395,19 +506,45 @@ def fetch_private_and_combined_stats(token: str) -> dict:
     }
 
 
-def _private_motif(slug: str, t: dict[str, str]) -> tuple[str, str]:
-    """Return card-specific animation CSS and top-right vector motif (x=332..388, y=43..76)."""
+def fetch_oss_star_counts(token: str, repos: list[str] | None = None) -> dict[str, int]:
+    """Fetch live stargazer counts for contributed public open-source repositories."""
+    target_repos = repos if repos is not None else [c["repo"] for c in OSS_CONTRIB_CARDS]
+    clauses: list[str] = []
+    for idx, full in enumerate(target_repos):
+        if "/" not in full:
+            continue
+        owner, name = full.split("/", 1)
+        clauses.append(
+            f"r{idx}: repository(owner: {json.dumps(owner)}, name: {json.dumps(name)}) "
+            f"{{ nameWithOwner stargazerCount }}"
+        )
+    if not clauses:
+        return {}
+
+    query = "query {\n  " + "\n  ".join(clauses) + "\n}"
+    data = post_graphql(token, query, user_agent="rohaib-profile-oss-stars")
+    stars: dict[str, int] = {}
+    for node in data.values():
+        if isinstance(node, dict) and node.get("nameWithOwner"):
+            stars[node["nameWithOwner"].lower()] = int(node.get("stargazerCount") or 0)
+    return stars
+
+
+def _private_motif(slug: str, t: dict[str, str], width: int) -> tuple[str, str]:
+    """Return subtle animation CSS and right-side geometric motif clear of copy."""
     p = t["primary"]
     s = t["secondary"]
     i = t["tertiary"]
+    pk = t["pink"]
     fill = t["node_fill"]
 
-    if slug == "priv-getting-backlinks":
+    if slug == "priv-getting-backlinks" and width >= 460:
+        # Wide flagship card centerpiece positioned in empty right pane (x=384..472, y=62..138)
         css = """
-      .priv-flow { stroke-dasharray: 12 36; animation: privDash 3.2s linear infinite; }
+      .priv-flow { stroke-dasharray: 14 40; animation: privDash 3.2s linear infinite; }
       .priv-pulse { animation: privBeat 2.8s ease-in-out infinite; }
       @keyframes privDash {
-        from { stroke-dashoffset: 48; }
+        from { stroke-dashoffset: 54; }
         to { stroke-dashoffset: 0; }
       }
       @keyframes privBeat {
@@ -418,31 +555,33 @@ def _private_motif(slug: str, t: dict[str, str]) -> tuple[str, str]:
         .priv-flow, .priv-pulse { animation: none; }
       }"""
         art = f"""
-    <path d="M 336 48 L 360 59 L 384 48" stroke="{p}" stroke-opacity="0.32" stroke-width="1.5" fill="none"/>
-    <path d="M 360 59 L 360 72" stroke="{s}" stroke-opacity="0.35" stroke-width="1.6"/>
-    <path class="priv-flow" d="M 336 48 L 360 59 L 360 72" stroke="{p}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-    <circle cx="336" cy="48" r="4" fill="{fill}" stroke="{p}" stroke-width="1.6"/>
-    <circle cx="384" cy="48" r="4" fill="{fill}" stroke="{i}" stroke-width="1.6"/>
-    <circle class="priv-pulse" cx="360" cy="59" r="5" fill="{fill}" stroke="{s}" stroke-width="1.8"/>
-    <circle cx="360" cy="72" r="3.5" fill="{fill}" stroke="{s}" stroke-width="1.6"/>"""
+    <rect x="382" y="54" width="94" height="86" rx="10" fill="{t["surface"]}" fill-opacity="0.72" stroke="{t["border"]}" stroke-width="1"/>
+    <path d="M 402 74 L 429 94 L 456 74" stroke="{pk}" stroke-opacity="0.36" stroke-width="1.5" fill="none"/>
+    <path d="M 429 94 L 429 124" stroke="{s}" stroke-opacity="0.4" stroke-width="1.6"/>
+    <path class="priv-flow" d="M 402 74 L 429 94 L 429 124" stroke="{pk}" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="402" cy="74" r="4.5" fill="{fill}" stroke="{p}" stroke-width="1.7"/>
+    <circle cx="456" cy="74" r="4.5" fill="{fill}" stroke="{i}" stroke-width="1.7"/>
+    <circle class="priv-pulse" cx="429" cy="94" r="5.8" fill="{fill}" stroke="{pk}" stroke-width="1.9"/>
+    <circle cx="429" cy="124" r="4.2" fill="{fill}" stroke="{s}" stroke-width="1.7"/>"""
         return css, art
 
     if slug == "priv-bgt-prismcart":
+        rx = width - 68
         css = """
       .priv-float { animation: privFloat 3.8s ease-in-out infinite; }
       @keyframes privFloat {
         0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-3px); }
+        50% { transform: translateY(-2.5px); }
       }
       @media (prefers-reduced-motion: reduce) {
         .priv-float { animation: none; }
       }"""
         art = f"""
-    <rect x="334" y="44" width="52" height="32" rx="7" fill="{fill}" stroke="{t["border"]}" stroke-width="1.3"/>
+    <rect x="{rx}" y="42" width="48" height="28" rx="6" fill="{fill}" stroke="{t["border"]}" stroke-width="1.2"/>
     <g class="priv-float">
-      <polygon points="351,51 360,56 351,61 342,56" fill="{s}" fill-opacity="0.22" stroke="{s}" stroke-width="1.4"/>
-      <line x1="365" y1="54" x2="379" y2="54" stroke="{p}" stroke-width="2" stroke-linecap="round"/>
-      <line x1="365" y1="61" x2="375" y2="61" stroke="{t["muted"]}" stroke-width="1.8" stroke-linecap="round"/>
+      <polygon points="{rx + 15},48 {rx + 23},53 {rx + 15},58 {rx + 7},53" fill="{s}" fill-opacity="0.24" stroke="{s}" stroke-width="1.3"/>
+      <line x1="{rx + 28}" y1="51" x2="{rx + 41}" y2="51" stroke="{p}" stroke-width="1.8" stroke-linecap="round"/>
+      <line x1="{rx + 28}" y1="58" x2="{rx + 37}" y2="58" stroke="{t["muted"]}" stroke-width="1.6" stroke-linecap="round"/>
     </g>"""
         return css, art
 
@@ -451,39 +590,86 @@ def _private_motif(slug: str, t: dict[str, str]) -> tuple[str, str]:
       .priv-scan { animation: privScan 3.6s ease-in-out infinite; }
       @keyframes privScan {
         0%, 100% { transform: translateY(0); opacity: 0.9; }
-        50% { transform: translateY(18px); opacity: 0.4; }
+        50% { transform: translateY(16px); opacity: 0.4; }
       }
       @media (prefers-reduced-motion: reduce) {
         .priv-scan { animation: none; }
       }"""
         art = f"""
-    <rect x="334" y="44" width="52" height="32" rx="6" fill="{fill}" stroke="{t["border"]}" stroke-width="1.3"/>
-    <line x1="341" y1="53" x2="379" y2="53" stroke="{i}" stroke-opacity="0.5" stroke-width="1.6" stroke-linecap="round"/>
-    <line x1="341" y1="60" x2="372" y2="60" stroke="{t["track"]}" stroke-width="1.8" stroke-linecap="round"/>
-    <line x1="341" y1="67" x2="365" y2="67" stroke="{t["track"]}" stroke-width="1.8" stroke-linecap="round"/>
-    <line class="priv-scan" x1="337" y1="49" x2="383" y2="49" stroke="{i}" stroke-width="1.8" stroke-linecap="round"/>"""
+    <rect x="332" y="42" width="56" height="32" rx="6" fill="{fill}" stroke="{t["border"]}" stroke-width="1.2"/>
+    <line x1="339" y1="50" x2="381" y2="50" stroke="{i}" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="339" y1="57" x2="374" y2="57" stroke="{t["track"]}" stroke-width="1.7" stroke-linecap="round"/>
+    <line x1="339" y1="64" x2="367" y2="64" stroke="{t["track"]}" stroke-width="1.7" stroke-linecap="round"/>
+    <line class="priv-scan" x1="335" y1="47" x2="385" y2="47" stroke="{i}" stroke-width="1.7" stroke-linecap="round"/>"""
         return css, art
 
     css = """
-      .priv-hub { animation: privHub 3.2s ease-in-out infinite; transform-origin: 360px 60px; }
+      .priv-hub { animation: privHub 3.2s ease-in-out infinite; transform-origin: 360px 58px; }
       @keyframes privHub {
         0%, 100% { opacity: 0.85; transform: scale(1); }
-        50% { opacity: 0.3; transform: scale(1.28); }
+        50% { opacity: 0.3; transform: scale(1.25); }
       }
       @media (prefers-reduced-motion: reduce) {
         .priv-hub { animation: none; }
       }"""
     art = f"""
-    <line x1="340" y1="48" x2="360" y2="60" stroke="{p}" stroke-opacity="0.38" stroke-width="1.4"/>
-    <line x1="380" y1="48" x2="360" y2="60" stroke="{s}" stroke-opacity="0.38" stroke-width="1.4"/>
-    <line x1="340" y1="72" x2="360" y2="60" stroke="{i}" stroke-opacity="0.38" stroke-width="1.4"/>
-    <line x1="380" y1="72" x2="360" y2="60" stroke="{p}" stroke-opacity="0.38" stroke-width="1.4"/>
-    <circle class="priv-hub" cx="360" cy="60" r="10" stroke="{p}" stroke-width="1.1" fill="none"/>
-    <circle cx="360" cy="60" r="5" fill="{fill}" stroke="{p}" stroke-width="1.8"/>
-    <circle cx="340" cy="48" r="3.4" fill="{fill}" stroke="{p}" stroke-width="1.5"/>
-    <circle cx="380" cy="48" r="3.4" fill="{fill}" stroke="{s}" stroke-width="1.5"/>
-    <circle cx="340" cy="72" r="3.4" fill="{fill}" stroke="{i}" stroke-width="1.5"/>
-    <circle cx="380" cy="72" r="3.4" fill="{fill}" stroke="{p}" stroke-width="1.5"/>"""
+    <line x1="342" y1="46" x2="360" y2="58" stroke="{p}" stroke-opacity="0.4" stroke-width="1.4"/>
+    <line x1="378" y1="46" x2="360" y2="58" stroke="{s}" stroke-opacity="0.4" stroke-width="1.4"/>
+    <line x1="342" y1="70" x2="360" y2="58" stroke="{i}" stroke-opacity="0.4" stroke-width="1.4"/>
+    <line x1="378" y1="70" x2="360" y2="58" stroke="{pk}" stroke-opacity="0.4" stroke-width="1.4"/>
+    <circle class="priv-hub" cx="360" cy="58" r="9.5" stroke="{p}" stroke-width="1.1" fill="none"/>
+    <circle cx="360" cy="58" r="4.8" fill="{fill}" stroke="{p}" stroke-width="1.8"/>
+    <circle cx="342" cy="46" r="3.2" fill="{fill}" stroke="{p}" stroke-width="1.4"/>
+    <circle cx="378" cy="46" r="3.2" fill="{fill}" stroke="{s}" stroke-width="1.4"/>
+    <circle cx="342" cy="70" r="3.2" fill="{fill}" stroke="{i}" stroke-width="1.4"/>
+    <circle cx="378" cy="70" r="3.2" fill="{fill}" stroke="{pk}" stroke-width="1.4"/>"""
+    return css, art
+
+
+def _oss_motif(slug: str, t: dict[str, str], width: int, accent: str) -> tuple[str, str]:
+    """Render subtle geometry for contributed OSS cards clear of text and pills."""
+    fill = t["node_fill"]
+    p = t["primary"]
+    s = t["secondary"]
+    if width >= 430:
+        cx = width - 48
+        cy = 84
+        css = f"""
+      .oss-ring {{ animation: ossRing 3.4s ease-in-out infinite; transform-origin: {cx}px {cy}px; }}
+      @keyframes ossRing {{
+        0%, 100% {{ opacity: 0.72; transform: scale(1); }}
+        50% {{ opacity: 0.25; transform: scale(1.22); }}
+      }}
+      @media (prefers-reduced-motion: reduce) {{
+        .oss-ring {{ animation: none; }}
+      }}"""
+        art = f"""
+    <rect x="{width - 84}" y="52" width="66" height="64" rx="9" fill="{t["surface"]}" fill-opacity="0.68" stroke="{t["border"]}" stroke-width="1"/>
+    <line x1="{cx - 18}" y1="{cy}" x2="{cx + 18}" y2="{cy}" stroke="{accent}" stroke-opacity="0.35" stroke-width="1.4"/>
+    <line x1="{cx}" y1="{cy - 18}" x2="{cx}" y2="{cy + 18}" stroke="{p}" stroke-opacity="0.35" stroke-width="1.4"/>
+    <circle class="oss-ring" cx="{cx}" cy="{cy}" r="14" stroke="{accent}" stroke-width="1.15" fill="none"/>
+    <circle cx="{cx}" cy="{cy}" r="6" fill="{fill}" stroke="{accent}" stroke-width="1.9"/>
+    <circle cx="{cx - 18}" cy="{cy}" r="3.2" fill="{fill}" stroke="{s}" stroke-width="1.4"/>
+    <circle cx="{cx + 18}" cy="{cy}" r="3.2" fill="{fill}" stroke="{t["tertiary"]}" stroke-width="1.4"/>
+    <circle cx="{cx}" cy="{cy - 18}" r="3.2" fill="{fill}" stroke="{p}" stroke-width="1.4"/>
+    <circle cx="{cx}" cy="{cy + 18}" r="3.2" fill="{fill}" stroke="{t["green"]}" stroke-width="1.4"/>"""
+        return css, art
+
+    rx = width - 66
+    css = """
+      .oss-dot { animation: ossDot 2.8s ease-in-out infinite; }
+      @keyframes ossDot {
+        0%, 100% { opacity: 0.95; }
+        50% { opacity: 0.38; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .oss-dot { animation: none; }
+      }"""
+    art = f"""
+    <path d="M {rx} 46 L {rx + 18} 46 L {rx + 36} 58" stroke="{accent}" stroke-opacity="0.4" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <circle cx="{rx}" cy="46" r="3.2" fill="{fill}" stroke="{accent}" stroke-width="1.5"/>
+    <circle class="oss-dot" cx="{rx + 18}" cy="46" r="3.6" fill="{fill}" stroke="{s}" stroke-width="1.6"/>
+    <circle cx="{rx + 36}" cy="58" r="3.2" fill="{fill}" stroke="{p}" stroke-width="1.5"/>"""
     return css, art
 
 
@@ -491,50 +677,62 @@ def render_private_card(
     *,
     slug: str,
     title: str,
-    eyebrow: str,
     badge_accent: str,
     desc_lines: tuple[str, str, str],
     pills: list[str],
     commits: int,
     mode: str,
+    width: int = 412,
+    height: int = 184,
+    short_badge: bool = False,
     **_extra: object,
 ) -> str:
-    """Render a dual-theme private project showcase card SVG matching Featured Work sizing."""
+    """Render a dual-theme Tokyo Night private project Bento card without eyebrows."""
     t = PALETTES[mode]
     accent = t[badge_accent]
-    extra_css, motif_art = _private_motif(slug, t)
-    pill_svg = render_pills(pills, t, start_x=20.0, y=148.0, gap=6.0, max_right=372.0)
+    extra_css, motif_art = _private_motif(slug, t, width)
+
+    pill_y = height - 36
+    max_right = float(width - 40)
+    pill_svg = render_pills(pills, t, start_x=20.0, y=float(pill_y), gap=6.0, max_right=max_right)
 
     if commits == 1:
-        badge_text = "PRIVATE · 1 COMMIT"
+        badge_text = "1 COMMIT" if short_badge else "PRIVATE · 1 COMMIT"
     elif commits > 1:
-        badge_text = f"PRIVATE · {commits:,} COMMITS"
+        badge_text = f"{commits:,} COMMITS" if short_badge else f"PRIVATE · {commits:,} COMMITS"
     else:
         badge_text = "PRIVATE"
 
-    badge_w = round(max(86.0 if commits == 0 else 124.0, len(badge_text) * 5.8 + 30.0), 1)
-    badge_x = round(392.0 - badge_w, 1)
-    badge_text_cx = round(badge_x + 20.0 + (badge_w - 22.0) / 2.0, 1)
+    min_w = 84.0 if (commits == 0 or short_badge) else 124.0
+    badge_w = round(max(min_w, len(badge_text) * 5.8 + 28.0), 1)
+    badge_x = round((width - 20.0) - badge_w, 1)
+    badge_text_cx = round(badge_x + 19.0 + (badge_w - 21.0) / 2.0, 1)
 
+    title_y = 54
     if len(title) <= 18:
-        title_size = "22"
+        title_size = "21.5"
     elif len(title) <= 23:
-        title_size = "19.5"
+        title_size = "19"
     else:
-        title_size = "17.5"
+        title_size = "17"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="412" height="184" viewBox="0 0 412 184" fill="none" role="img" aria-label="{xml_text(title)} — {xml_text(badge_text)}">
+    badge_lock_svg = render_lock_glyph(badge_x + 7.5, 20.2, accent, scale=0.82)
+    corner_lock_svg = render_lock_glyph(float(width - 33), float(pill_y + 4), t["muted"], scale=1.05, opacity=0.75, show_keyhole=True)
+
+    aria_label = f"{title} — PRIVATE · {commits} COMMITS" if commits > 0 else f"{title} — PRIVATE"
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" fill="none" role="img" aria-label="{xml_text(aria_label)}">
   <defs>
-    <linearGradient id="bg_{slug}_{mode}" x1="0" y1="0" x2="412" y2="184" gradientUnits="userSpaceOnUse">
+    <linearGradient id="bg_{slug}_{mode}" x1="0" y1="0" x2="{width}" y2="{height}" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{t["bg0"]}"/>
       <stop offset="100%" stop-color="{t["bg2"]}"/>
     </linearGradient>
-    <radialGradient id="glow_{slug}_{mode}" cx="85%" cy="22%" r="55%">
+    <radialGradient id="glow_{slug}_{mode}" cx="85%" cy="20%" r="58%">
       <stop offset="0%" stop-color="{accent}" stop-opacity="0.14"/>
       <stop offset="100%" stop-color="{t["bg0"]}" stop-opacity="0"/>
     </radialGradient>
     <clipPath id="clip_{slug}_{mode}">
-      <rect x="0.5" y="0.5" width="411" height="183" rx="13"/>
+      <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="13"/>
     </clipPath>
     <style>
       .sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }}
@@ -544,50 +742,127 @@ def render_private_card(
   </defs>
 
   <g clip-path="url(#clip_{slug}_{mode})">
-    <rect x="0.5" y="0.5" width="411" height="183" rx="13" fill="url(#bg_{slug}_{mode})"/>
-    <rect x="0" y="0" width="412" height="184" fill="url(#glow_{slug}_{mode})"/>
+    <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="13" fill="url(#bg_{slug}_{mode})"/>
+    <rect x="0" y="0" width="{width}" height="{height}" fill="url(#glow_{slug}_{mode})"/>
 
-    <!-- Eyebrow -->
-    <circle cx="24" cy="27" r="3" fill="{accent}"/>
-    <text x="33" y="30" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="{accent}">{xml_text(eyebrow)}</text>
-
-    <!-- Private Commit Pill Badge -->
-    <rect x="{badge_x:.1f}" y="17" width="{badge_w:.1f}" height="19" rx="9.5" fill="{accent}" fill-opacity="{t["badge_bg_op"]}" stroke="{accent}" stroke-opacity="{t["badge_stroke_op"]}" stroke-width="1"/>
-    <g transform="translate({badge_x + 8.5:.1f}, 21.5)">
-      <path d="M2.5 4.2V3.1a2 2 0 1 1 4 0v1.1" stroke="{accent}" stroke-width="1.15" stroke-linecap="round"/>
-      <rect x="1.3" y="4.2" width="6.4" height="4.8" rx="1.2" stroke="{accent}" stroke-width="1.15"/>
-    </g>
-    <text x="{badge_text_cx:.1f}" y="29.5" text-anchor="middle" class="mono" font-size="8.6" font-weight="600" letter-spacing="0.4" fill="{accent}">{xml_text(badge_text)}</text>
+    <!-- Top-Right Private Commit Pill -->
+    <rect x="{badge_x:.1f}" y="16" width="{badge_w:.1f}" height="19" rx="9.5" fill="{accent}" fill-opacity="{t["badge_bg_op"]}" stroke="{accent}" stroke-opacity="{t["badge_stroke_op"]}" stroke-width="1"/>
+{badge_lock_svg}
+    <text x="{badge_text_cx:.1f}" y="28.5" text-anchor="middle" class="mono" font-size="8.6" font-weight="600" letter-spacing="0.4" fill="{accent}">{xml_text(badge_text)}</text>
 
     <!-- Title -->
-    <text x="20" y="61" class="sans" font-size="{title_size}" font-weight="700" letter-spacing="-0.3" fill="{t["text"]}">{xml_text(title)}</text>
+    <text x="20" y="{title_y}" class="sans" font-size="{title_size}" font-weight="700" letter-spacing="-0.3" fill="{t["text"]}">{xml_text(title)}</text>
 
     <!-- Bespoke Visual Motif -->
 {motif_art}
 
     <!-- Description -->
-    <text x="20" y="95" class="sans" font-size="11.6" fill="{t["subtext"]}">{xml_text(desc_lines[0])}</text>
-    <text x="20" y="112" class="sans" font-size="11.6" fill="{t["subtext"]}">{xml_text(desc_lines[1])}</text>
-    <text x="20" y="129" class="sans" font-size="11.6" fill="{t["subtext"]}">{xml_text(desc_lines[2])}</text>
+    <text x="20" y="82" class="sans" font-size="11.5" fill="{t["subtext"]}">{xml_text(desc_lines[0])}</text>
+    <text x="20" y="99" class="sans" font-size="11.5" fill="{t["subtext"]}">{xml_text(desc_lines[1])}</text>
+    <text x="20" y="116" class="sans" font-size="11.5" fill="{t["subtext"]}">{xml_text(desc_lines[2])}</text>
 
     <!-- Tech Pills -->
 {pill_svg}
 
     <!-- Bottom-Right Private Lock Indicator -->
-    <g transform="translate(378, 151)" opacity="0.72">
-      <path d="M3.5 5.6V4a2.7 2.7 0 0 1 5.4 0v1.6" stroke="{t["muted"]}" stroke-width="1.35" stroke-linecap="round"/>
-      <rect x="1.8" y="5.6" width="8.8" height="6.8" rx="1.7" stroke="{t["muted"]}" stroke-width="1.35"/>
-      <circle cx="6.2" cy="9" r="0.9" fill="{t["muted"]}"/>
-    </g>
+{corner_lock_svg}
   </g>
 
-  <rect x="0.5" y="0.5" width="411" height="183" rx="13" stroke="{t["border"]}" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="13" stroke="{t["border"]}" stroke-width="1"/>
+</svg>
+"""
+
+
+def render_oss_contrib_card(
+    *,
+    slug: str,
+    repo: str,
+    title: str,
+    lang: str,
+    badge_accent: str,
+    desc_lines: tuple[str, str, str],
+    pills: list[str],
+    stars: int,
+    mode: str,
+    width: int = 448,
+    height: int = 172,
+    **_extra: object,
+) -> str:
+    """Render a Tokyo Night contributed OSS repo Bento card with live star count."""
+    t = PALETTES[mode]
+    accent = t[badge_accent]
+    extra_css, motif_art = _oss_motif(slug, t, width, accent)
+
+    pill_y = height - 36
+    max_right = float(width - 40)
+    pill_svg = render_pills(pills, t, start_x=20.0, y=float(pill_y), gap=6.0, max_right=max_right)
+
+    star_label = f"{stars:,} · {lang}" if stars > 0 else lang
+    badge_w = round(max(82.0, len(star_label) * 5.8 + 28.0), 1)
+    badge_x = round((width - 20.0) - badge_w, 1)
+    badge_text_cx = round(badge_x + 19.0 + (badge_w - 21.0) / 2.0, 1)
+
+    star_svg = render_star_glyph(badge_x + 7.5, 20.5, accent)
+    arrow_svg = render_arrow_glyph(float(width - 32), float(pill_y + 5.5), accent, t["arrow_op"])
+
+    owner = repo.split("/", 1)[0] if "/" in repo else repo
+    aria = f"{repo} — {stars:,} stars · {lang}"
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" fill="none" role="img" aria-label="{xml_text(aria)}">
+  <defs>
+    <linearGradient id="bg_{slug}_{mode}" x1="0" y1="0" x2="{width}" y2="{height}" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t["bg0"]}"/>
+      <stop offset="100%" stop-color="{t["bg2"]}"/>
+    </linearGradient>
+    <radialGradient id="glow_{slug}_{mode}" cx="86%" cy="20%" r="58%">
+      <stop offset="0%" stop-color="{accent}" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="{t["bg0"]}" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clip_{slug}_{mode}">
+      <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="13"/>
+    </clipPath>
+    <style>
+      .sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }}
+      .mono {{ font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
+{extra_css}
+    </style>
+  </defs>
+
+  <g clip-path="url(#clip_{slug}_{mode})">
+    <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="13" fill="url(#bg_{slug}_{mode})"/>
+    <rect x="0" y="0" width="{width}" height="{height}" fill="url(#glow_{slug}_{mode})"/>
+
+    <!-- Top-Right Live Stars & Language Pill -->
+    <rect x="{badge_x:.1f}" y="16" width="{badge_w:.1f}" height="19" rx="9.5" fill="{accent}" fill-opacity="{t["badge_bg_op"]}" stroke="{accent}" stroke-opacity="{t["badge_stroke_op"]}" stroke-width="1"/>
+{star_svg}
+    <text x="{badge_text_cx:.1f}" y="28.5" text-anchor="middle" class="mono" font-size="8.6" font-weight="600" letter-spacing="0.4" fill="{accent}">{xml_text(star_label)}</text>
+
+    <!-- Title + Org Namespace -->
+    <text x="20" y="29" class="mono" font-size="10" fill="{t["muted"]}">{xml_text(owner)}/</text>
+    <text x="20" y="54" class="sans" font-size="21" font-weight="700" letter-spacing="-0.3" fill="{t["text"]}">{xml_text(title)}</text>
+
+    <!-- Visual Motif -->
+{motif_art}
+
+    <!-- Description -->
+    <text x="20" y="79" class="sans" font-size="11.4" fill="{t["subtext"]}">{xml_text(desc_lines[0])}</text>
+    <text x="20" y="95" class="sans" font-size="11.4" fill="{t["subtext"]}">{xml_text(desc_lines[1])}</text>
+    <text x="20" y="111" class="sans" font-size="11.4" fill="{t["subtext"]}">{xml_text(desc_lines[2])}</text>
+
+    <!-- Tech Pills -->
+{pill_svg}
+
+    <!-- Corner Link Arrow -->
+{arrow_svg}
+  </g>
+
+  <rect x="0.5" y="0.5" width="{width - 1}" height="{height - 1}" rx="13" stroke="{t["border"]}" stroke-width="1"/>
 </svg>
 """
 
 
 def render_activity_overview_svg(stats: dict, mode: str) -> str:
-    """Render combined Public + Private engineering activity overview SVG (810x148)."""
+    """Render combined Public + Private engineering activity overview SVG (820x148)."""
     t = PALETTES[mode]
     updated_date = str(stats.get("updated_date") or datetime.now(timezone.utc).strftime("%Y-%m-%d"))
 
@@ -614,19 +889,19 @@ def render_activity_overview_svg(stats: dict, mode: str) -> str:
             "label": "PRIVATE SHARE",
             "value": f"{int(stats['private_share_pct'])}%",
             "sub": "of default-branch commits",
-            "accent": t["secondary"],
+            "accent": t["green"],
         },
     ]
 
     tile_svgs: list[str] = []
     for idx, tile in enumerate(tiles):
-        x = 20 + idx * 196
-        delay = 0.08 + idx * 0.08
+        x = 20 + idx * 198
+        delay = 0.08 + idx * 0.07
         tile_svgs.append(
             f'  <g class="tile" style="animation-delay:{delay:.2f}s">\n'
-            f'    <rect x="{x}" y="50" width="182" height="82" rx="9" fill="{t["pill_bg"]}" stroke="{t["border"]}" stroke-width="1"/>\n'
-            f'    <circle cx="{x + 15}" cy="66" r="2.7" fill="{tile["accent"]}"/>\n'
-            f'    <text x="{x + 23}" y="69" class="mono" font-size="9" font-weight="600" letter-spacing="0.8" fill="{t["muted"]}">{xml_text(tile["label"])}</text>\n'
+            f'    <rect x="{x}" y="50" width="186" height="82" rx="9" fill="{t["surface"]}" stroke="{t["border"]}" stroke-width="1"/>\n'
+            f'    <rect x="{x + 14}" y="63" width="12" height="3" rx="1.5" fill="{tile["accent"]}"/>\n'
+            f'    <text x="{x + 31}" y="68" class="mono" font-size="9" font-weight="600" letter-spacing="0.8" fill="{t["muted"]}">{xml_text(tile["label"])}</text>\n'
             f'    <text x="{x + 14}" y="99" class="sans" font-size="24" font-weight="700" letter-spacing="-0.4" fill="{t["text"]}">{xml_text(tile["value"])}</text>\n'
             f'    <text x="{x + 14}" y="119" class="sans" font-size="10.8" fill="{t["subtext"]}">{xml_text(tile["sub"])}</text>\n'
             f"  </g>"
@@ -638,9 +913,9 @@ def render_activity_overview_svg(stats: dict, mode: str) -> str:
         f"{stats['total_repos']} active repositories"
     )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="810" height="148" viewBox="0 0 810 148" fill="none" role="img" aria-label="{xml_text(aria)}">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="820" height="148" viewBox="0 0 820 148" fill="none" role="img" aria-label="{xml_text(aria)}">
   <defs>
-    <linearGradient id="bgOverview_{mode}" x1="0" y1="0" x2="810" y2="148" gradientUnits="userSpaceOnUse">
+    <linearGradient id="bgOverview_{mode}" x1="0" y1="0" x2="820" y2="148" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{t["bg0"]}"/>
       <stop offset="100%" stop-color="{t["bg2"]}"/>
     </linearGradient>
@@ -658,14 +933,14 @@ def render_activity_overview_svg(stats: dict, mode: str) -> str:
     </style>
   </defs>
 
-  <rect x="0.5" y="0.5" width="809" height="147" rx="12" fill="url(#bgOverview_{mode})" stroke="{t["border"]}" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="819" height="147" rx="12" fill="url(#bgOverview_{mode})" stroke="{t["border"]}" stroke-width="1"/>
 
-  <text x="20" y="30" class="sans" font-size="15.5" font-weight="700" fill="{t["primary"]}">Engineering Overview</text>
+  <text x="20" y="30" class="sans" font-size="15.5" font-weight="700" fill="{t["text"]}">Engineering Overview</text>
   <text x="196" y="30" class="sans" font-size="11.5" fill="{t["muted"]}">Public + private repositories · deduplicated commit history</text>
 
-  <text x="670" y="29.5" text-anchor="end" class="mono" font-size="8.5" fill="{t["muted"]}">SYNCED {xml_text(updated_date)}</text>
-  <rect x="680" y="16" width="110" height="19" rx="9.5" fill="{t["pill_bg"]}" stroke="{t["pill_stroke"]}" stroke-width="1"/>
-  <text x="735" y="28.5" text-anchor="middle" class="mono" font-size="8.6" font-weight="600" letter-spacing="0.5" fill="{t["secondary"]}">PUBLIC + PRIVATE</text>
+  <text x="680" y="29.5" text-anchor="end" class="mono" font-size="8.5" fill="{t["muted"]}">SYNCED {xml_text(updated_date)}</text>
+  <rect x="690" y="16" width="110" height="19" rx="9.5" fill="{t["pill_bg"]}" stroke="{t["pill_stroke"]}" stroke-width="1"/>
+  <text x="745" y="28.5" text-anchor="middle" class="mono" font-size="8.6" font-weight="600" letter-spacing="0.5" fill="{t["secondary"]}">PUBLIC + PRIVATE</text>
 
 {chr(10).join(tile_svgs)}
 </svg>
@@ -673,13 +948,14 @@ def render_activity_overview_svg(stats: dict, mode: str) -> str:
 
 
 def main() -> None:
-    """Generate private project cards, combined overview SVGs, and all-repo Top Languages SVGs."""
+    """Generate private Bento cards, OSS star Bento cards, overview SVGs, and all-repo Top Languages."""
     assets_dir = REPO_ROOT / "assets"
     cards_dir = assets_dir / "cards"
     cards_dir.mkdir(parents=True, exist_ok=True)
 
     token = get_token()
     stats = fetch_private_and_combined_stats(token)
+    oss_stars = fetch_oss_star_counts(token)
     repo_counts = stats["repo_commit_counts"]
 
     for mode in ("dark", "light"):
@@ -690,14 +966,19 @@ def main() -> None:
             commits = int(repo_counts.get(card["repo"].lower(), 0))
             svg = render_private_card(**card, commits=commits, mode=mode)
             (cards_dir / f"{card['slug']}-{mode}.svg").write_text(svg, encoding="utf-8")
+        for oss_card in OSS_CONTRIB_CARDS:
+            stars = int(oss_stars.get(oss_card["repo"].lower(), 0))
+            svg = render_oss_contrib_card(**oss_card, stars=stars, mode=mode)
+            (cards_dir / f"{oss_card['slug']}-{mode}.svg").write_text(svg, encoding="utf-8")
 
     shares, repo_count = generate_top_langs_svgs(token, include_private=True, assets_dir=assets_dir)
     lang_summary = ", ".join(f"{lang} {pct:.1f}%" for lang, pct in shares)
+    stars_summary = ", ".join(f"{c['title']}={oss_stars.get(c['repo'].lower(), 0)}" for c in OSS_CONTRIB_CARDS)
     print(
-        f"Generated 4 private cards, activity-overview dark & light SVGs "
-        f"({stats['total_commits']} total commits: {stats['private_commits']} private / "
-        f"{stats['public_commits']} public; {stats['yearly_total']} yearly; "
-        f"{stats['total_repos']} active repos), and top-langs ({repo_count} owned non-fork repos: {lang_summary})."
+        f"Generated 4 private Bento cards, 6 OSS Bento cards ({stars_summary}), "
+        f"activity-overview SVGs ({stats['total_commits']} commits: {stats['private_commits']} private / "
+        f"{stats['public_commits']} public; {stats['yearly_total']} yearly; {stats['total_repos']} repos), "
+        f"and top-langs ({repo_count} owned non-fork repos: {lang_summary})."
     )
 
 

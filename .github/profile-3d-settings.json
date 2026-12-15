@@ -1,0 +1,36 @@
+[
+  {
+    "type": "normal",
+    "fileName": "profile-tokyo-night-dark.svg",
+    "backgroundColor": "#1a1b26",
+    "foregroundColor": "#c0caf5",
+    "strongColor": "#7aa2f7",
+    "weakColor": "#8c96bd",
+    "radarColor": "#bb9af7",
+    "growingAnimation": true,
+    "contribColors": [
+      "#24283b",
+      "#2e3c64",
+      "#3d59a1",
+      "#7aa2f7",
+      "#7dcfff"
+    ]
+  },
+  {
+    "type": "normal",
+    "fileName": "profile-tokyo-night-light.svg",
+    "backgroundColor": "#f5f6fa",
+    "foregroundColor": "#1f2335",
+    "strongColor": "#2e7de9",
+    "weakColor": "#565f89",
+    "radarColor": "#7847bd",
+    "growingAnimation": true,
+    "contribColors": [
+      "#e1e2e7",
+      "#b4c9f8",
+      "#7aa2f7",
+      "#2e7de9",
+      "#7847bd"
+    ]
+  }
+]

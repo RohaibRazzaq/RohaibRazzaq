@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="412" height="184" viewBox="0 0 412 184" fill="none" role="img" aria-label="Screen Mirror — REAL-TIME · BROWSER CDP">
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="184" viewBox="0 0 412 184" fill="none" role="img" aria-label="Screen Mirror — BROWSER CDP">
   <defs>
     <linearGradient id="bg_screen-mirror_light" x1="0" y1="0" x2="412" y2="184" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#f8fbff"/>
-      <stop offset="100%" stop-color="#eefaf6"/>
+      <stop offset="0%" stop-color="#f5f6fa"/>
+      <stop offset="100%" stop-color="#e9ebf2"/>
     </linearGradient>
     <radialGradient id="glow_screen-mirror_light" cx="85%" cy="22%" r="55%">
-      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#f8fbff" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#2e7de9" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#f5f6fa" stop-opacity="0"/>
     </radialGradient>
     <clipPath id="clip_screen-mirror_light">
       <rect x="0.5" y="0.5" width="411" height="183" rx="13"/>
@@ -15,11 +15,11 @@
       .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
       .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
-      .cur { animation: curMove 4.4s ease-in-out infinite; }
+      .cur { animation: curMove 4.2s ease-in-out infinite; }
       .wave-sig { animation: sigBlink 2.6s ease-in-out infinite; }
       @keyframes curMove {
         0%, 100% { transform: translate(0, 0); }
-        50% { transform: translate(16px, -8px); }
+        50% { transform: translate(12px, -6px); }
       }
       @keyframes sigBlink {
         0%, 100% { opacity: 0.9; }
@@ -35,38 +35,40 @@
     <rect x="0.5" y="0.5" width="411" height="183" rx="13" fill="url(#bg_screen-mirror_light)"/>
     <rect x="0" y="0" width="412" height="184" fill="url(#glow_screen-mirror_light)"/>
 
-    <!-- Eyebrow -->
-    <circle cx="24" cy="27" r="3" fill="#0284c7"/>
-    <text x="33" y="30" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#0284c7">REAL-TIME · BROWSER CDP</text>
+    <!-- Top-Right Domain Badge -->
+    <rect x="308.2" y="17" width="83.8" height="19" rx="9.5" fill="#2e7de9" fill-opacity="0.10" stroke="#2e7de9" stroke-opacity="0.30" stroke-width="1"/>
+    <text x="350.1" y="29.5" text-anchor="middle" class="mono" font-size="8.6" font-weight="600" letter-spacing="0.5" fill="#2e7de9">BROWSER CDP</text>
 
     <!-- Title -->
-    <text x="20" y="61" class="sans" font-size="22" font-weight="700" letter-spacing="-0.3" fill="#1e293b">Screen Mirror</text>
+    <text x="20" y="42" class="sans" font-size="22" font-weight="700" letter-spacing="-0.3" fill="#1f2335">Screen Mirror</text>
 
     <!-- Bespoke Visual Motif -->
 
-    <rect x="308" y="22" width="78" height="52" rx="7" fill="#f8fbff" stroke="#d4e2f0" stroke-width="1.3"/>
-    <line x1="308" y1="34" x2="386" y2="34" stroke="#d4e2f0" stroke-width="1"/>
-    <circle cx="317" cy="28" r="2" fill="#0284c7"/>
-    <circle cx="324" cy="28" r="2" fill="#059669"/>
-    <circle cx="331" cy="28" r="2" fill="#64748b"/>
-    <rect class="wave-sig" x="318" y="42" width="24" height="14" rx="3" fill="#0284c7" fill-opacity="0.18" stroke="#0284c7" stroke-width="1"/>
-    <polygon class="cur" points="348,54 348,66 353,62 358,64" fill="#059669"/>
+    <rect x="320" y="45" width="68" height="39" rx="6" fill="#f5f6fa" stroke="#cfd4e3" stroke-width="1.2"/>
+    <line x1="320" y1="55" x2="388" y2="55" stroke="#cfd4e3" stroke-width="1"/>
+    <circle cx="328" cy="50" r="1.8" fill="#d20065"/>
+    <circle cx="334" cy="50" r="1.8" fill="#8c6c3e"/>
+    <circle cx="340" cy="50" r="1.8" fill="#387068"/>
+    <rect class="wave-sig" x="329" y="61" width="20" height="12" rx="2.5" fill="#2e7de9" fill-opacity="0.18" stroke="#2e7de9" stroke-width="1"/>
+    <polygon class="cur" points="354,67 354,77 358,74 363,76" fill="#007197"/>
 
     <!-- Description -->
-    <text x="20" y="95" class="sans" font-size="11.6" fill="#475569">Interactive remote Chrome mirroring over</text>
-    <text x="20" y="112" class="sans" font-size="11.6" fill="#475569">WebSocket via CDP screencast, Patchright UC,</text>
-    <text x="20" y="129" class="sans" font-size="11.6" fill="#475569">loopback auth proxy tunnel &amp; session restore.</text>
+    <text x="20" y="82" class="sans" font-size="11.6" fill="#3b4261">Interactive remote Chrome mirroring over</text>
+    <text x="20" y="99" class="sans" font-size="11.6" fill="#3b4261">WebSocket via CDP screencast, Patchright UC,</text>
+    <text x="20" y="116" class="sans" font-size="11.6" fill="#3b4261">loopback auth proxy tunnel &amp; session restore.</text>
 
     <!-- Tech Pills -->
-    <rect x="20.0" y="148" width="50.8" height="21" rx="6" fill="#eaf2fa" stroke="#c5d7ea" stroke-width="1"/><text x="45.4" y="162" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#1e293b">Python</text>
-    <rect x="76.8" y="148" width="56.6" height="21" rx="6" fill="#eaf2fa" stroke="#c5d7ea" stroke-width="1"/><text x="105.1" y="162" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#1e293b">FastAPI</text>
-    <rect x="139.4" y="148" width="68.2" height="21" rx="6" fill="#eaf2fa" stroke="#c5d7ea" stroke-width="1"/><text x="173.5" y="162" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#1e293b">WebSocket</text>
-    <rect x="213.6" y="148" width="36.0" height="21" rx="6" fill="#eaf2fa" stroke="#c5d7ea" stroke-width="1"/><text x="231.6" y="162" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#1e293b">CDP</text>
-    <rect x="255.6" y="148" width="50.8" height="21" rx="6" fill="#eaf2fa" stroke="#c5d7ea" stroke-width="1"/><text x="281.0" y="162" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#1e293b">Docker</text>
+    <rect x="20.0" y="148" width="50.8" height="21" rx="6" fill="#e4e7f2" stroke="#c0c7dc" stroke-width="1"/><text x="45.4" y="162" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#1f2335">Python</text>
+    <rect x="76.8" y="148" width="56.6" height="21" rx="6" fill="#e4e7f2" stroke="#c0c7dc" stroke-width="1"/><text x="105.1" y="162" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#1f2335">FastAPI</text>
+    <rect x="139.4" y="148" width="68.2" height="21" rx="6" fill="#e4e7f2" stroke="#c0c7dc" stroke-width="1"/><text x="173.5" y="162" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#1f2335">WebSocket</text>
+    <rect x="213.6" y="148" width="36.0" height="21" rx="6" fill="#e4e7f2" stroke="#c0c7dc" stroke-width="1"/><text x="231.6" y="162" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#1f2335">CDP</text>
+    <rect x="255.6" y="148" width="50.8" height="21" rx="6" fill="#e4e7f2" stroke="#c0c7dc" stroke-width="1"/><text x="281.0" y="162" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#1f2335">Docker</text>
 
-    <!-- Corner Link Arrow -->
-    <text x="392" y="163" text-anchor="end" class="sans" font-size="14" font-weight="600" fill="#0284c7" fill-opacity="0.9">&#8599;</text>
+    <!-- Bottom-Right Vector Link Arrow -->
+    <g transform="translate(380.0, 153.5)" opacity="0.9">
+      <path d="M1.5 8.5L8.5 1.5M3.5 1.5h5v5" stroke="#2e7de9" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
   </g>
 
-  <rect x="0.5" y="0.5" width="411" height="183" rx="13" stroke="#d4e2f0" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="411" height="183" rx="13" stroke="#cfd4e3" stroke-width="1"/>
 </svg>

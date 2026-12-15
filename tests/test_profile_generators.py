@@ -1,4 +1,4 @@
-"""Adversarial verification suite for RohaibRazzaq profile SVGs, scripts, and README."""
+"""Adversarial verification suite for RohaibRazzaq Tokyo Night Bento SVGs, scripts, and README."""
 
 from __future__ import annotations
 
@@ -21,6 +21,8 @@ from scripts import generate_oss_card, generate_private_showcase, generate_top_l
 EXPECTED_SVGS = [
     "assets/hero-dark.svg",
     "assets/hero-light.svg",
+    "assets/stack-bento-dark.svg",
+    "assets/stack-bento-light.svg",
     "assets/footer-dark.svg",
     "assets/footer-light.svg",
     "assets/top-langs-dark.svg",
@@ -47,6 +49,18 @@ EXPECTED_SVGS = [
     "assets/cards/priv-saferweb-automation-light.svg",
     "assets/cards/priv-relay-ai-browser-dark.svg",
     "assets/cards/priv-relay-ai-browser-light.svg",
+    "assets/cards/oss-agent-security-dark.svg",
+    "assets/cards/oss-agent-security-light.svg",
+    "assets/cards/oss-hookdeck-cli-dark.svg",
+    "assets/cards/oss-hookdeck-cli-light.svg",
+    "assets/cards/oss-corvus-dark.svg",
+    "assets/cards/oss-corvus-light.svg",
+    "assets/cards/oss-glide-dark.svg",
+    "assets/cards/oss-glide-light.svg",
+    "assets/cards/oss-backlot-dark.svg",
+    "assets/cards/oss-backlot-light.svg",
+    "assets/cards/oss-go-magnetar-dark.svg",
+    "assets/cards/oss-go-magnetar-light.svg",
 ]
 
 
@@ -63,7 +77,7 @@ def _fake_urlopen(payload: dict):
     return lambda *_args, **_kwargs: _Resp(raw)
 
 
-def test_all_28_svgs_exist_parse_and_respect_reduced_motion() -> None:
+def test_all_42_svgs_exist_parse_respect_reduced_motion_and_craft_floor() -> None:
     actual = sorted(p.relative_to(REPO_ROOT).as_posix() for p in (REPO_ROOT / "assets").rglob("*.svg"))
     assert actual == sorted(EXPECTED_SVGS)
 
@@ -75,16 +89,40 @@ def test_all_28_svgs_exist_parse_and_respect_reduced_motion() -> None:
         assert "@media (prefers-reduced-motion: reduce)" in text, (
             f"Missing reduced-motion media query in {rel}"
         )
+        # Craft-floor check: no gradient text fills on <text> nodes.
+        for elem in root.iter():
+            if elem.tag.endswith("text"):
+                fill = elem.attrib.get("fill", "")
+                assert not fill.startswith("url("), f"Gradient text disallowed in {rel}: {fill}"
 
 
-def test_card_pills_stay_clear_of_corner_arrow() -> None:
+def test_all_card_and_stack_pills_stay_within_bounds() -> None:
     for card_path in sorted((REPO_ROOT / "assets" / "cards").glob("*.svg")):
         root = ET.fromstring(card_path.read_text(encoding="utf-8"))
+        card_width = float(root.attrib["width"])
+        card_height = float(root.attrib["height"])
+        expected_pill_y = str(int(card_height) - 36)
+        pill_rects = [
+            e
+            for e in root.iter()
+            if e.tag.endswith("rect") and e.attrib.get("y") == expected_pill_y
+        ]
+        assert pill_rects, f"Expected pill row at y={expected_pill_y} in {card_path.name}"
+        for elem in pill_rects:
+            right_edge = float(elem.attrib["x"]) + float(elem.attrib["width"])
+            assert right_edge < card_width - 30.0, (
+                f"Pill overflow in {card_path.name}: right={right_edge:.1f} >= {card_width - 30.0}"
+            )
+
+    for stack_path in sorted((REPO_ROOT / "assets").glob("stack-bento-*.svg")):
+        root = ET.fromstring(stack_path.read_text(encoding="utf-8"))
         for elem in root.iter():
-            if elem.tag.endswith("rect") and elem.attrib.get("y") == "148":
-                right_edge = float(elem.attrib["x"]) + float(elem.attrib["width"])
-                assert right_edge < 378.0, (
-                    f"Pill overflow in {card_path.name}: right={right_edge:.1f} >= 378"
+            if elem.tag.endswith("rect") and elem.attrib.get("height") == "21":
+                x = float(elem.attrib["x"])
+                right = x + float(elem.attrib["width"])
+                cell_limit = 392.0 if x < 410.0 else 788.0
+                assert right <= cell_limit, (
+                    f"Stack Bento pill overflow in {stack_path.name}: right={right:.1f} > {cell_limit}"
                 )
 
 
@@ -97,13 +135,11 @@ def test_palette_pill_overflow_raises_value_error() -> None:
 
 
 def test_oss_card_handles_zero_open_merged_private_own_and_escaping(tmp_path: Path) -> None:
-    # 0 PRs fallback
     for mode in ("dark", "light"):
         svg_empty = generate_oss_card.render_oss_svg([], [], mode)
         ET.fromstring(svg_empty)
         assert "ACTIVE CONTRIBUTOR" in svg_empty
 
-    # Mock GraphQL with private repo, own repo, open + merged, and XSS characters
     gql_payload = {
         "data": {
             "search": {
@@ -244,17 +280,34 @@ def test_top_langs_handles_zero_and_aggregates_top5_plus_other() -> None:
     ET.fromstring(generate_top_langs.render_top_langs_svg(shares_multi, count_multi, "light"))
 
 
-def test_readme_assets_dual_themes_and_zero_reference_leftovers() -> None:
+def test_readme_assets_dual_themes_spotlight_order_and_zero_reference_leftovers() -> None:
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
 
     for rel in re.findall(r"\./assets/[A-Za-z0-9_./-]+\.svg", readme):
         assert (REPO_ROOT / rel.lstrip("./")).exists(), f"Missing README asset: {rel}"
 
     pictures = re.findall(r"<picture>[\s\S]*?</picture>", readme)
-    assert len(pictures) >= 12
+    assert len(pictures) >= 24
     for idx, pic in enumerate(pictures, start=1):
-        assert 'prefers-color-scheme: dark' in pic, f"<picture> #{idx} missing dark source"
-        assert 'prefers-color-scheme: light' in pic, f"<picture> #{idx} missing light source"
+        assert "prefers-color-scheme: dark" in pic, f"<picture> #{idx} missing dark source"
+        assert "prefers-color-scheme: light" in pic, f"<picture> #{idx} missing light source"
+
+    # Verify Top 6 Spotlight Priority order sits strictly before expandable drawers.
+    spotlight_head = readme.split("<details>", 1)[0]
+    expected_spotlight = [
+        "priv-getting-backlinks",
+        "priv-bgt-prismcart",
+        "oss-agent-security",
+        "oss-hookdeck-cli",
+        "oss-corvus",
+        "oss-glide",
+    ]
+    positions = [spotlight_head.index(slug) for slug in expected_spotlight]
+    assert positions == sorted(positions), "Top 6 spotlight cards are not in priority order"
+
+    # Verify 3D Skyline dual-theme entries in Activity section.
+    assert "profile-tokyo-night-dark.svg" in readme
+    assert "profile-tokyo-night-light.svg" in readme
 
     forbidden = "SMAbbas" + "Hussain"
     self_path = Path(__file__).resolve()
@@ -426,6 +479,54 @@ def test_private_showcase_ownership_and_sha_deduplication() -> None:
     assert stats["total_repos"] == 5
 
 
+def test_oss_star_fetch_and_render_zero_large_and_escaping() -> None:
+    mock_stars = {
+        "data": {
+            "r0": {"nameWithOwner": "solongate/agent-security", "stargazerCount": 1234},
+            "r1": None,
+        }
+    }
+    with patch("urllib.request.urlopen", side_effect=_fake_urlopen(mock_stars)):
+        stars = generate_private_showcase.fetch_oss_star_counts(
+            "tok", repos=["solongate/agent-security", "missing/repo"]
+        )
+    assert stars == {"solongate/agent-security": 1234}
+
+    for mode in ("dark", "light"):
+        svg_large = generate_private_showcase.render_oss_contrib_card(
+            slug="oss-agent-security",
+            repo="solongate/agent-security",
+            title="agent-security",
+            lang="GO",
+            badge_accent="primary",
+            desc_lines=("One", "Two", "Three"),
+            pills=["Go", "Security"],
+            stars=1234,
+            mode=mode,
+            width=448,
+            height=172,
+        )
+        ET.fromstring(svg_large)
+        assert "1,234 · GO" in svg_large
+
+        svg_zero = generate_private_showcase.render_oss_contrib_card(
+            slug="oss-glide",
+            repo='acme/<xss>&"repo',
+            title='<xss>&"Title',
+            lang="TS",
+            badge_accent="green",
+            desc_lines=("Line <1>", "Line &2", 'Line "3"'),
+            pills=["TS"],
+            stars=0,
+            mode=mode,
+            width=356,
+            height=172,
+        )
+        ET.fromstring(svg_zero)
+        assert "&lt;xss&gt;&amp;&quot;Title" in svg_zero
+        assert ">TS<" in svg_zero
+
+
 def test_private_showcase_zero_commits_and_escaping() -> None:
     zero_stats = {
         "private_commits": 0,
@@ -450,8 +551,7 @@ def test_private_showcase_zero_commits_and_escaping() -> None:
         card_zero = generate_private_showcase.render_private_card(
             slug="priv-getting-backlinks",
             title='App<&>"One',
-            eyebrow="A & B",
-            badge_accent="primary",
+            badge_accent="pink",
             desc_lines=("Line <1>", "Line &2", 'Line "3"'),
             pills=["Python"],
             commits=0,
@@ -464,46 +564,45 @@ def test_private_showcase_zero_commits_and_escaping() -> None:
         card_one = generate_private_showcase.render_private_card(
             slug="priv-bgt-prismcart",
             title="SoloRepo",
-            eyebrow="MOBILE",
             badge_accent="secondary",
             desc_lines=("One", "Two", "Three"),
             pills=["Dart"],
             commits=1,
             mode=mode,
+            width=308,
+            height=196,
+            short_badge=True,
         )
         ET.fromstring(card_one)
-        assert "PRIVATE · 1 COMMIT<" in card_one
+        assert "1 COMMIT<" in card_one
 
 
 def test_private_cards_layout_no_404_links_and_privacy_isolation() -> None:
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
-    assert re.search(r"<a\b[^>]*>[\s\S]*?priv-[\s\S]*?</a>", readme) is None, (
-        "Private showcase cards must not be wrapped in clickable links"
-    )
+    for anchor in re.findall(r"<a\b[^>]*>(?:(?!</a>)[\s\S])*</a>", readme):
+        assert "priv-" not in anchor, (
+            f"Private showcase card must not be wrapped in clickable link: {anchor}"
+        )
 
     for priv_svg in sorted((REPO_ROOT / "assets" / "cards").glob("priv-*.svg")):
         text = priv_svg.read_text(encoding="utf-8")
         assert "&#8599;" not in text, f"Private card {priv_svg.name} should not show external link arrow"
         root = ET.fromstring(text)
-        # Ensure top-right commit pill stays cleanly right of the eyebrow
         pill_rects = [
             e
             for e in root.iter()
-            if e.tag.endswith("rect") and e.attrib.get("y") == "17" and e.attrib.get("height") == "19"
+            if e.tag.endswith("rect") and e.attrib.get("y") == "16" and e.attrib.get("height") == "19"
         ]
         assert len(pill_rects) == 1
-        assert float(pill_rects[0].attrib["x"]) > 180.0
+        assert float(pill_rects[0].attrib["x"]) > 170.0
 
         if "relay-ai-browser" in priv_svg.name:
             title_elems = [
-                e
-                for e in root.iter()
-                if e.tag.endswith("text") and e.attrib.get("y") == "61"
+                e for e in root.iter() if e.tag.endswith("text") and e.attrib.get("y") == "54"
             ]
             assert len(title_elems) == 1
             assert float(title_elems[0].attrib["font-size"]) <= 18.0
 
-    # Ensure unapproved private repo names and collaborator handles are never leaked
     non_featured_private = [
         "detroitsol",
         "pdf_editor_cc",
@@ -525,7 +624,7 @@ def test_private_cards_layout_no_404_links_and_privacy_isolation() -> None:
         assert secret_name.lower() not in joined, f"Unexpected private identifier leaked: {secret_name}"
 
 
-def test_top_langs_include_private_and_workflow_guard() -> None:
+def test_top_langs_include_private_and_workflow_and_3d_config() -> None:
     viewer_payload = {
         "data": {
             "viewer": {
@@ -565,3 +664,15 @@ def test_top_langs_include_private_and_workflow_guard() -> None:
     workflow_text = (REPO_ROOT / ".github" / "workflows" / "top-langs.yml").read_text(encoding="utf-8")
     assert "PROFILE_STATS_TOKEN" in workflow_text
     assert 'if [ -z "$PROFILE_STATS_TOKEN" ]' in workflow_text
+
+    # Validate Tokyo Night 3D Contribution Skyline config & workflow
+    settings_path = REPO_ROOT / ".github" / "profile-3d-settings.json"
+    settings = json.loads(settings_path.read_text(encoding="utf-8"))
+    assert isinstance(settings, list) and len(settings) == 2
+    assert {entry["fileName"] for entry in settings} == {
+        "profile-tokyo-night-dark.svg",
+        "profile-tokyo-night-light.svg",
+    }
+    wf_3d = (REPO_ROOT / ".github" / "workflows" / "profile-3d.yml").read_text(encoding="utf-8")
+    assert ".github/profile-3d-settings.json" in wf_3d
+    assert "yoshi389111/github-profile-3d-contrib@latest" in wf_3d

@@ -22,7 +22,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from scripts.palette import PALETTES, render_pills, xml_text
+from scripts.palette import PALETTES, render_arrow_glyph, render_pills, xml_text
 
 USERNAME = "RohaibRazzaq"
 
@@ -220,6 +220,7 @@ def render_oss_svg(merged: list[dict], opened: list[dict], mode: str) -> str:
     badge_w = max(116, len(badge) * 6 + 22)
     badge_x = 392 - badge_w
     badge_cx = badge_x + badge_w / 2.0
+    arrow_svg = render_arrow_glyph(380.0, 153.5, t["primary"], t["arrow_op"])
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="412" height="184" viewBox="0 0 412 184" fill="none" role="img" aria-label="Open Source Contributions — {xml_text(badge)}">
   <defs>
@@ -257,29 +258,26 @@ def render_oss_svg(merged: list[dict], opened: list[dict], mode: str) -> str:
     <rect x="0.5" y="0.5" width="411" height="183" rx="13" fill="url(#bg_oss_{mode})"/>
     <rect x="0" y="0" width="412" height="184" fill="url(#glow_oss_{mode})"/>
 
-    <circle cx="24" cy="27" r="3" fill="{t["secondary"]}"/>
-    <text x="33" y="30" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="{t["secondary"]}">OPEN SOURCE · UPSTREAM PRS</text>
-
     <rect x="{badge_x}" y="17" width="{badge_w}" height="19" rx="9.5" fill="{t["secondary"]}" fill-opacity="{t["badge_bg_op"]}" stroke="{t["secondary"]}" stroke-opacity="{t["badge_stroke_op"]}" stroke-width="1"/>
     <text x="{badge_cx:.1f}" y="29.5" text-anchor="middle" class="mono" font-size="8.7" font-weight="600" letter-spacing="0.5" fill="{t["secondary"]}">{xml_text(badge)}</text>
 
-    <text x="20" y="61" class="sans" font-size="22" font-weight="700" letter-spacing="-0.3" fill="{t["text"]}">Open Source PRs</text>
+    <text x="20" y="42" class="sans" font-size="22" font-weight="700" letter-spacing="-0.3" fill="{t["text"]}">Open Source PRs</text>
 
     <!-- Animated Git Merge Motif -->
-    <line x1="340" y1="44" x2="340" y2="74" stroke="{t["primary"]}" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/>
-    <path d="M 372 48 Q 372 64 340 66" stroke="{t["secondary"]}" stroke-opacity="0.35" stroke-width="1.8" fill="none"/>
-    <path class="oss-flow" d="M 372 48 Q 372 64 340 66" stroke="{t["secondary"]}" stroke-width="2" fill="none" stroke-linecap="round"/>
-    <circle cx="340" cy="44" r="4" fill="{t["node_fill"]}" stroke="{t["primary"]}" stroke-width="1.8"/>
-    <circle class="oss-node" cx="372" cy="48" r="4" fill="{t["node_fill"]}" stroke="{t["secondary"]}" stroke-width="1.8"/>
-    <circle cx="340" cy="70" r="4.5" fill="{t["node_fill"]}" stroke="{t["primary"]}" stroke-width="1.8"/>
+    <line x1="340" y1="48" x2="340" y2="78" stroke="{t["primary"]}" stroke-opacity="0.35" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M 372 52 Q 372 68 340 70" stroke="{t["secondary"]}" stroke-opacity="0.35" stroke-width="1.8" fill="none"/>
+    <path class="oss-flow" d="M 372 52 Q 372 68 340 70" stroke="{t["secondary"]}" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <circle cx="340" cy="48" r="4" fill="{t["node_fill"]}" stroke="{t["primary"]}" stroke-width="1.8"/>
+    <circle class="oss-node" cx="372" cy="52" r="4" fill="{t["node_fill"]}" stroke="{t["secondary"]}" stroke-width="1.8"/>
+    <circle cx="340" cy="74" r="4.5" fill="{t["node_fill"]}" stroke="{t["primary"]}" stroke-width="1.8"/>
 
-    <text x="20" y="95" class="sans" font-size="11.6" fill="{t["subtext"]}">{xml_text(lines[0])}</text>
-    <text x="20" y="112" class="sans" font-size="11.6" fill="{t["subtext"]}">{xml_text(lines[1])}</text>
-    <text x="20" y="129" class="sans" font-size="11.6" fill="{t["subtext"]}">{xml_text(lines[2])}</text>
+    <text x="20" y="82" class="sans" font-size="11.6" fill="{t["subtext"]}">{xml_text(lines[0])}</text>
+    <text x="20" y="99" class="sans" font-size="11.6" fill="{t["subtext"]}">{xml_text(lines[1])}</text>
+    <text x="20" y="116" class="sans" font-size="11.6" fill="{t["subtext"]}">{xml_text(lines[2])}</text>
 
 {pill_svg}
 
-    <text x="392" y="163" text-anchor="end" class="sans" font-size="14" font-weight="600" fill="{t["primary"]}" fill-opacity="{t["arrow_op"]}">&#8599;</text>
+{arrow_svg}
   </g>
 
   <rect x="0.5" y="0.5" width="411" height="183" rx="13" stroke="{t["border"]}" stroke-width="1"/>

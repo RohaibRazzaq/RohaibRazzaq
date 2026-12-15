@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="172" viewBox="0 0 412 172" fill="none" role="img" aria-label="brekkylab/backlot — 230 stars · PYTHON">
+  <defs>
+    <linearGradient id="bg_oss-backlot_light" x1="0" y1="0" x2="412" y2="172" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f5f6fa"/>
+      <stop offset="100%" stop-color="#e9ebf2"/>
+    </linearGradient>
+    <radialGradient id="glow_oss-backlot_light" cx="86%" cy="20%" r="58%">
+      <stop offset="0%" stop-color="#2e7de9" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#f5f6fa" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clip_oss-backlot_light">
+      <rect x="0.5" y="0.5" width="411" height="171" rx="13"/>
+    </clipPath>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+      .oss-dot { animation: ossDot 2.8s ease-in-out infinite; }
+      @keyframes ossDot {
+        0%, 100% { opacity: 0.95; }
+        50% { opacity: 0.38; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .oss-dot { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#clip_oss-backlot_light)">
+    <rect x="0.5" y="0.5" width="411" height="171" rx="13" fill="url(#bg_oss-backlot_light)"/>
+    <rect x="0" y="0" width="412" height="172" fill="url(#glow_oss-backlot_light)"/>
+
+    <!-- Top-Right Live Stars & Language Pill -->
+    <rect x="294.4" y="16" width="97.6" height="19" rx="9.5" fill="#2e7de9" fill-opacity="0.10" stroke="#2e7de9" stroke-opacity="0.30" stroke-width="1"/>
+    <g transform="translate(301.9, 20.5)">
+      <polygon points="5,0.6 6.4,3.4 9.5,3.8 7.2,6 7.8,9.1 5,7.6 2.2,9.1 2.8,6 0.5,3.8 3.6,3.4" fill="#2e7de9" fill-opacity="0.22" stroke="#2e7de9" stroke-width="1.15" stroke-linejoin="round"/>
+    </g>
+    <text x="351.7" y="28.5" text-anchor="middle" class="mono" font-size="8.6" font-weight="600" letter-spacing="0.4" fill="#2e7de9">230 · PYTHON</text>
+
+    <!-- Title + Org Namespace -->
+    <text x="20" y="29" class="mono" font-size="10" fill="#565f89">brekkylab/</text>
+    <text x="20" y="54" class="sans" font-size="21" font-weight="700" letter-spacing="-0.3" fill="#1f2335">backlot</text>
+
+    <!-- Visual Motif -->
+
+    <path d="M 346 46 L 364 46 L 382 58" stroke="#2e7de9" stroke-opacity="0.4" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <circle cx="346" cy="46" r="3.2" fill="#f5f6fa" stroke="#2e7de9" stroke-width="1.5"/>
+    <circle class="oss-dot" cx="364" cy="46" r="3.6" fill="#f5f6fa" stroke="#007197" stroke-width="1.6"/>
+    <circle cx="382" cy="58" r="3.2" fill="#f5f6fa" stroke="#2e7de9" stroke-width="1.5"/>
+
+    <!-- Description -->
+    <text x="20" y="79" class="sans" font-size="11.4" fill="#3b4261">Enterprise SaaS API emulator. Implemented</text>
+    <text x="20" y="95" class="sans" font-size="11.4" fill="#3b4261">Confluence comment content/{id} routing,</text>
+    <text x="20" y="111" class="sans" font-size="11.4" fill="#3b4261">parent-title naming &amp; ACL checks.</text>
+
+    <!-- Tech Pills -->
+    <rect x="20.0" y="136" width="50.8" height="21" rx="6" fill="#e4e7f2" stroke="#c0c7dc" stroke-width="1"/><text x="45.4" y="150" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#1f2335">Python</text>
+    <rect x="76.8" y="136" width="56.6" height="21" rx="6" fill="#e4e7f2" stroke="#c0c7dc" stroke-width="1"/><text x="105.1" y="150" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#1f2335">FastAPI</text>
+    <rect x="139.4" y="136" width="36.0" height="21" rx="6" fill="#e4e7f2" stroke="#c0c7dc" stroke-width="1"/><text x="157.4" y="150" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#1f2335">ACL</text>
+    <rect x="181.4" y="136" width="50.8" height="21" rx="6" fill="#e4e7f2" stroke="#c0c7dc" stroke-width="1"/><text x="206.8" y="150" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#1f2335">pytest</text>
+
+    <!-- Corner Link Arrow -->
+    <g transform="translate(380.0, 141.5)" opacity="0.9">
+      <path d="M1.5 8.5L8.5 1.5M3.5 1.5h5v5" stroke="#2e7de9" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <rect x="0.5" y="0.5" width="411" height="171" rx="13" stroke="#cfd4e3" stroke-width="1"/>
+</svg>

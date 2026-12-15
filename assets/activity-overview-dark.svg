@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="810" height="148" viewBox="0 0 810 148" fill="none" role="img" aria-label="Engineering Overview: 509 total commits, 675 contributions in last 12 months, 33 active repositories">
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="148" viewBox="0 0 820 148" fill="none" role="img" aria-label="Engineering Overview: 525 total commits, 677 contributions in last 12 months, 33 active repositories">
   <defs>
-    <linearGradient id="bgOverview_dark" x1="0" y1="0" x2="810" y2="148" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0d1117"/>
-      <stop offset="100%" stop-color="#111c2b"/>
+    <linearGradient id="bgOverview_dark" x1="0" y1="0" x2="820" y2="148" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1a1b26"/>
+      <stop offset="100%" stop-color="#1f2335"/>
     </linearGradient>
     <style>
       .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
@@ -18,41 +18,41 @@
     </style>
   </defs>
 
-  <rect x="0.5" y="0.5" width="809" height="147" rx="12" fill="url(#bgOverview_dark)" stroke="#233042" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="819" height="147" rx="12" fill="url(#bgOverview_dark)" stroke="#292e42" stroke-width="1"/>
 
-  <text x="20" y="30" class="sans" font-size="15.5" font-weight="700" fill="#38bdf8">Engineering Overview</text>
-  <text x="196" y="30" class="sans" font-size="11.5" fill="#8b949e">Public + private repositories · deduplicated commit history</text>
+  <text x="20" y="30" class="sans" font-size="15.5" font-weight="700" fill="#c0caf5">Engineering Overview</text>
+  <text x="196" y="30" class="sans" font-size="11.5" fill="#8c96bd">Public + private repositories · deduplicated commit history</text>
 
-  <text x="670" y="29.5" text-anchor="end" class="mono" font-size="8.5" fill="#8b949e">SYNCED 2026-12-15</text>
-  <rect x="680" y="16" width="110" height="19" rx="9.5" fill="#141e2e" stroke="#26354a" stroke-width="1"/>
-  <text x="735" y="28.5" text-anchor="middle" class="mono" font-size="8.6" font-weight="600" letter-spacing="0.5" fill="#34d399">PUBLIC + PRIVATE</text>
+  <text x="680" y="29.5" text-anchor="end" class="mono" font-size="8.5" fill="#8c96bd">SYNCED 2026-12-15</text>
+  <rect x="690" y="16" width="110" height="19" rx="9.5" fill="#24283b" stroke="#3b4261" stroke-width="1"/>
+  <text x="745" y="28.5" text-anchor="middle" class="mono" font-size="8.6" font-weight="600" letter-spacing="0.5" fill="#7dcfff">PUBLIC + PRIVATE</text>
 
   <g class="tile" style="animation-delay:0.08s">
-    <rect x="20" y="50" width="182" height="82" rx="9" fill="#141e2e" stroke="#233042" stroke-width="1"/>
-    <circle cx="35" cy="66" r="2.7" fill="#38bdf8"/>
-    <text x="43" y="69" class="mono" font-size="9" font-weight="600" letter-spacing="0.8" fill="#8b949e">TOTAL COMMITS</text>
-    <text x="34" y="99" class="sans" font-size="24" font-weight="700" letter-spacing="-0.4" fill="#e6edf3">509</text>
-    <text x="34" y="119" class="sans" font-size="10.8" fill="#94a3b8">479 private · 30 public</text>
+    <rect x="20" y="50" width="186" height="82" rx="9" fill="#24283b" stroke="#292e42" stroke-width="1"/>
+    <rect x="34" y="63" width="12" height="3" rx="1.5" fill="#7aa2f7"/>
+    <text x="51" y="68" class="mono" font-size="9" font-weight="600" letter-spacing="0.8" fill="#8c96bd">TOTAL COMMITS</text>
+    <text x="34" y="99" class="sans" font-size="24" font-weight="700" letter-spacing="-0.4" fill="#c0caf5">525</text>
+    <text x="34" y="119" class="sans" font-size="10.8" fill="#a9b1d6">494 private · 31 public</text>
   </g>
-  <g class="tile" style="animation-delay:0.16s">
-    <rect x="216" y="50" width="182" height="82" rx="9" fill="#141e2e" stroke="#233042" stroke-width="1"/>
-    <circle cx="231" cy="66" r="2.7" fill="#34d399"/>
-    <text x="239" y="69" class="mono" font-size="9" font-weight="600" letter-spacing="0.8" fill="#8b949e">LAST 12 MONTHS</text>
-    <text x="230" y="99" class="sans" font-size="24" font-weight="700" letter-spacing="-0.4" fill="#e6edf3">675</text>
-    <text x="230" y="119" class="sans" font-size="10.8" fill="#94a3b8">652 private · 23 public</text>
+  <g class="tile" style="animation-delay:0.15s">
+    <rect x="218" y="50" width="186" height="82" rx="9" fill="#24283b" stroke="#292e42" stroke-width="1"/>
+    <rect x="232" y="63" width="12" height="3" rx="1.5" fill="#7dcfff"/>
+    <text x="249" y="68" class="mono" font-size="9" font-weight="600" letter-spacing="0.8" fill="#8c96bd">LAST 12 MONTHS</text>
+    <text x="232" y="99" class="sans" font-size="24" font-weight="700" letter-spacing="-0.4" fill="#c0caf5">677</text>
+    <text x="232" y="119" class="sans" font-size="10.8" fill="#a9b1d6">653 private · 24 public</text>
   </g>
-  <g class="tile" style="animation-delay:0.24s">
-    <rect x="412" y="50" width="182" height="82" rx="9" fill="#141e2e" stroke="#233042" stroke-width="1"/>
-    <circle cx="427" cy="66" r="2.7" fill="#818cf8"/>
-    <text x="435" y="69" class="mono" font-size="9" font-weight="600" letter-spacing="0.8" fill="#8b949e">ACTIVE REPOS</text>
-    <text x="426" y="99" class="sans" font-size="24" font-weight="700" letter-spacing="-0.4" fill="#e6edf3">33</text>
-    <text x="426" y="119" class="sans" font-size="10.8" fill="#94a3b8">15 private · 18 public</text>
+  <g class="tile" style="animation-delay:0.22s">
+    <rect x="416" y="50" width="186" height="82" rx="9" fill="#24283b" stroke="#292e42" stroke-width="1"/>
+    <rect x="430" y="63" width="12" height="3" rx="1.5" fill="#bb9af7"/>
+    <text x="447" y="68" class="mono" font-size="9" font-weight="600" letter-spacing="0.8" fill="#8c96bd">ACTIVE REPOS</text>
+    <text x="430" y="99" class="sans" font-size="24" font-weight="700" letter-spacing="-0.4" fill="#c0caf5">33</text>
+    <text x="430" y="119" class="sans" font-size="10.8" fill="#a9b1d6">15 private · 18 public</text>
   </g>
-  <g class="tile" style="animation-delay:0.32s">
-    <rect x="608" y="50" width="182" height="82" rx="9" fill="#141e2e" stroke="#233042" stroke-width="1"/>
-    <circle cx="623" cy="66" r="2.7" fill="#34d399"/>
-    <text x="631" y="69" class="mono" font-size="9" font-weight="600" letter-spacing="0.8" fill="#8b949e">PRIVATE SHARE</text>
-    <text x="622" y="99" class="sans" font-size="24" font-weight="700" letter-spacing="-0.4" fill="#e6edf3">94%</text>
-    <text x="622" y="119" class="sans" font-size="10.8" fill="#94a3b8">of default-branch commits</text>
+  <g class="tile" style="animation-delay:0.29s">
+    <rect x="614" y="50" width="186" height="82" rx="9" fill="#24283b" stroke="#292e42" stroke-width="1"/>
+    <rect x="628" y="63" width="12" height="3" rx="1.5" fill="#9ece6a"/>
+    <text x="645" y="68" class="mono" font-size="9" font-weight="600" letter-spacing="0.8" fill="#8c96bd">PRIVATE SHARE</text>
+    <text x="628" y="99" class="sans" font-size="24" font-weight="700" letter-spacing="-0.4" fill="#c0caf5">94%</text>
+    <text x="628" y="119" class="sans" font-size="10.8" fill="#a9b1d6">of default-branch commits</text>
   </g>
 </svg>
