@@ -2,8 +2,7 @@
   <a href="https://github.com/RohaibRazzaq"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-    <img alt="Rohaib Razzaq — Systems &amp; Full-Stack Engineer" src="./assets/hero-dark.svg" width="100%" />
-  </picture></a>
+    <img alt="Rohaib Razzaq — Systems &amp; Full-Stack Engineer" src="./assets/hero-dark.svg" width="100%" /></picture></a>
 
   <br />
 
@@ -58,14 +57,12 @@
   <a href="https://github.com/RohaibRazzaq/agent-security/compare/main...RohaibRazzaq:agent-security:refactor/tui-shared-next-token"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/oss-agent-security-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/cards/oss-agent-security-light.svg" />
-    <img alt="solongate/agent-security — Go TUI Atomic Counter Fix" src="./assets/cards/oss-agent-security-dark.svg" width="448" />
-  </picture></a>
+    <img alt="solongate/agent-security — Go TUI Atomic Counter Fix" src="./assets/cards/oss-agent-security-dark.svg" width="448" /></picture></a>
   &nbsp;
   <a href="https://github.com/RohaibRazzaq/hookdeck-cli/compare/main...RohaibRazzaq:hookdeck-cli:refactor/postprocess-json-response"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/oss-hookdeck-cli-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/cards/oss-hookdeck-cli-light.svg" />
-    <img alt="hookdeck/hookdeck-cli — Go JSON Response Refactor" src="./assets/cards/oss-hookdeck-cli-dark.svg" width="356" />
-  </picture></a>
+    <img alt="hookdeck/hookdeck-cli — Go JSON Response Refactor" src="./assets/cards/oss-hookdeck-cli-dark.svg" width="356" /></picture></a>
 
   <br />
 
@@ -73,20 +70,21 @@
   <a href="https://github.com/RohaibRazzaq/corvus/compare/main...RohaibRazzaq:corvus:fix/admin-hosts-validation"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/oss-corvus-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/cards/oss-corvus-light.svg" />
-    <img alt="corvus-gateway/corvus — Reverse Proxy WAF Host Validation" src="./assets/cards/oss-corvus-dark.svg" width="356" />
-  </picture></a>
+    <img alt="corvus-gateway/corvus — Reverse Proxy WAF Host Validation" src="./assets/cards/oss-corvus-dark.svg" width="356" /></picture></a>
   &nbsp;
   <a href="https://github.com/RohaibRazzaq/Glide/compare/main...RohaibRazzaq:Glide:feat/verify-setup-nextjs-configs"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/oss-glide-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/cards/oss-glide-light.svg" />
-    <img alt="SrivarsanK/Glide — Next.js &amp; Modern Config Verification" src="./assets/cards/oss-glide-dark.svg" width="448" />
-  </picture></a>
+    <img alt="SrivarsanK/Glide — Next.js &amp; Modern Config Verification" src="./assets/cards/oss-glide-dark.svg" width="448" /></picture></a>
 </div>
 
 <br />
 
 <details>
-<summary><b>More Open-Source &amp; Public Builds (8 projects)</b></summary>
+<summary><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/drawer-oss-moon-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/drawer-oss-moon-light.svg" />
+  <img alt="More Open-Source &amp; Public Builds (8 projects) — click to expand" src="./assets/drawer-oss-moon-dark.svg" width="788" /></picture></summary>
 
 <div align="center">
 <br />
@@ -94,56 +92,48 @@
 <a href="https://github.com/RohaibRazzaq/backlot/compare/main...RohaibRazzaq:backlot:confluence-comment-content-id"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/oss-backlot-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/cards/oss-backlot-light.svg" />
-  <img alt="brekkylab/backlot — Confluence Comment Routing &amp; ACLs" src="./assets/cards/oss-backlot-dark.svg" width="402" />
-</picture></a>
+  <img alt="brekkylab/backlot — Confluence Comment Routing &amp; ACLs" src="./assets/cards/oss-backlot-dark.svg" width="402" /></picture></a>
 &nbsp;
 <a href="https://github.com/RohaibRazzaq/go-magnetar/compare/master...RohaibRazzaq:go-magnetar:fix/is-safe-path-parent-traversal"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/oss-go-magnetar-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/cards/oss-go-magnetar-light.svg" />
-  <img alt="wmentor/go-magnetar — Path Traversal &amp; Symlink Security Fix" src="./assets/cards/oss-go-magnetar-dark.svg" width="402" />
-</picture></a>
+  <img alt="wmentor/go-magnetar — Path Traversal &amp; Symlink Security Fix" src="./assets/cards/oss-go-magnetar-dark.svg" width="402" /></picture></a>
 
 <br />
 
 <a href="https://github.com/RohaibRazzaq/rahpdf-library"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/rahpdf-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/cards/rahpdf-light.svg" />
-  <img alt="rahpdf — Pure-Python PDF Engine" src="./assets/cards/rahpdf-dark.svg" width="402" />
-</picture></a>
+  <img alt="rahpdf — Pure-Python PDF Engine" src="./assets/cards/rahpdf-dark.svg" width="402" /></picture></a>
 &nbsp;
 <a href="https://github.com/RohaibRazzaq/Beacon-Automated-Payment-Confirmation-for-Multi-Branch-Businesses"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/beacon-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/cards/beacon-light.svg" />
-  <img alt="Beacon Payments — Multi-Branch Confirmation &amp; Reconciliation" src="./assets/cards/beacon-dark.svg" width="402" />
-</picture></a>
+  <img alt="Beacon Payments — Multi-Branch Confirmation &amp; Reconciliation" src="./assets/cards/beacon-dark.svg" width="402" /></picture></a>
 
 <br />
 
 <a href="https://github.com/RohaibRazzaq/screen-mirroring"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/screen-mirror-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/cards/screen-mirror-light.svg" />
-  <img alt="Screen Mirror — Interactive CDP Browser Mirroring" src="./assets/cards/screen-mirror-dark.svg" width="402" />
-</picture></a>
+  <img alt="Screen Mirror — Interactive CDP Browser Mirroring" src="./assets/cards/screen-mirror-dark.svg" width="402" /></picture></a>
 &nbsp;
 <a href="https://github.com/RohaibRazzaq/AutomatedBot"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/automatedbot-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/cards/automatedbot-light.svg" />
-  <img alt="AutomatedBot — Multi-Channel Automation &amp; Scraping Pipeline" src="./assets/cards/automatedbot-dark.svg" width="402" />
-</picture></a>
+  <img alt="AutomatedBot — Multi-Channel Automation &amp; Scraping Pipeline" src="./assets/cards/automatedbot-dark.svg" width="402" /></picture></a>
 
 <br />
 
 <a href="https://github.com/RohaibRazzaq/Recipe-Finder-App"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/recipe-finder-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/cards/recipe-finder-light.svg" />
-  <img alt="Recipe Finder — Cross-Platform Flutter &amp; Firebase App" src="./assets/cards/recipe-finder-dark.svg" width="402" />
-</picture></a>
+  <img alt="Recipe Finder — Cross-Platform Flutter &amp; Firebase App" src="./assets/cards/recipe-finder-dark.svg" width="402" /></picture></a>
 &nbsp;
 <a href="https://github.com/pulls?q=is%3Apr+author%3ARohaibRazzaq+-user%3ARohaibRazzaq"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/oss-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/cards/oss-light.svg" />
-  <img alt="Open-Source Contributions — Upstream PRs" src="./assets/cards/oss-dark.svg" width="402" />
-</picture></a>
+  <img alt="Open-Source Contributions — Upstream PRs" src="./assets/cards/oss-dark.svg" width="402" /></picture></a>
 
 <br />
 <sub>
@@ -156,22 +146,21 @@
 
 </details>
 
+<br />
+
 <details>
-<summary><b>More Private Production Systems (2 projects)</b></summary>
+<summary><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/drawer-private-cyber-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/drawer-private-cyber-light.svg" />
+  <img alt="More Private Production Systems (2 projects) — click to expand" src="./assets/drawer-private-cyber-dark.svg" width="788" /></picture></summary>
 
 <div align="center">
 <br />
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/priv-saferweb-automation-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/cards/priv-saferweb-automation-light.svg" />
-  <img alt="SaferWeb-Automation — Private Windows FMCSA Automation Dashboard" src="./assets/cards/priv-saferweb-automation-dark.svg" width="402" />
-</picture>
-&nbsp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/priv-relay-ai-browser-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="./assets/cards/priv-relay-ai-browser-light.svg" />
-  <img alt="relay-Ai-automation-browser — Private Async AI Browser Gateway" src="./assets/cards/priv-relay-ai-browser-dark.svg" width="402" />
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/drawer-private-scene-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/drawer-private-scene-light.svg" />
+  <img alt="More Private Production Systems: SaferWeb-Automation &amp; relay-Ai-automation-browser" src="./assets/drawer-private-scene-dark.svg" width="812" />
 </picture>
 </div>
 
@@ -236,7 +225,10 @@
 <br />
 
 <details>
-<summary><b>Animated Contribution Snake (Tokyo Night)</b></summary>
+<summary><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/drawer-snake-neon-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/drawer-snake-neon-light.svg" />
+  <img alt="Animated Contribution Snake (Tokyo Night) — click to expand" src="./assets/drawer-snake-neon-dark.svg" width="788" /></picture></summary>
 
 <div align="center">
 <br />

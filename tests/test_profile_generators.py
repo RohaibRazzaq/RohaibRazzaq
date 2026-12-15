@@ -25,6 +25,14 @@ EXPECTED_SVGS = [
     "assets/stack-bento-light.svg",
     "assets/footer-dark.svg",
     "assets/footer-light.svg",
+    "assets/drawer-oss-moon-dark.svg",
+    "assets/drawer-oss-moon-light.svg",
+    "assets/drawer-private-cyber-dark.svg",
+    "assets/drawer-private-cyber-light.svg",
+    "assets/drawer-private-scene-dark.svg",
+    "assets/drawer-private-scene-light.svg",
+    "assets/drawer-snake-neon-dark.svg",
+    "assets/drawer-snake-neon-light.svg",
     "assets/top-langs-dark.svg",
     "assets/top-langs-light.svg",
     "assets/activity-overview-dark.svg",
@@ -45,10 +53,6 @@ EXPECTED_SVGS = [
     "assets/cards/priv-getting-backlinks-light.svg",
     "assets/cards/priv-bgt-prismcart-dark.svg",
     "assets/cards/priv-bgt-prismcart-light.svg",
-    "assets/cards/priv-saferweb-automation-dark.svg",
-    "assets/cards/priv-saferweb-automation-light.svg",
-    "assets/cards/priv-relay-ai-browser-dark.svg",
-    "assets/cards/priv-relay-ai-browser-light.svg",
     "assets/cards/oss-agent-security-dark.svg",
     "assets/cards/oss-agent-security-light.svg",
     "assets/cards/oss-hookdeck-cli-dark.svg",
@@ -77,7 +81,7 @@ def _fake_urlopen(payload: dict):
     return lambda *_args, **_kwargs: _Resp(raw)
 
 
-def test_all_42_svgs_exist_parse_respect_reduced_motion_and_craft_floor() -> None:
+def test_all_46_svgs_exist_parse_respect_reduced_motion_and_craft_floor() -> None:
     actual = sorted(p.relative_to(REPO_ROOT).as_posix() for p in (REPO_ROOT / "assets").rglob("*.svg"))
     assert actual == sorted(EXPECTED_SVGS)
 
@@ -124,6 +128,22 @@ def test_all_card_and_stack_pills_stay_within_bounds() -> None:
                 assert right <= cell_limit, (
                     f"Stack Bento pill overflow in {stack_path.name}: right={right:.1f} > {cell_limit}"
                 )
+
+    for scene_path in sorted((REPO_ROOT / "assets").glob("drawer-private-scene-*.svg")):
+        root = ET.fromstring(scene_path.read_text(encoding="utf-8"))
+        panel_pills = [
+            e
+            for e in root.iter()
+            if e.tag.endswith("rect") and e.attrib.get("y") == "168" and e.attrib.get("height") == "21"
+        ]
+        assert panel_pills, f"Expected floating panel pills in {scene_path.name}"
+        for elem in panel_pills:
+            x = float(elem.attrib["x"])
+            right = x + float(elem.attrib["width"])
+            panel_limit = 364.0 if x < 410.0 else 762.0
+            assert right <= panel_limit, (
+                f"Cyber scene pill overflow in {scene_path.name}: right={right:.1f} > {panel_limit}"
+            )
 
 
 def test_palette_pill_overflow_raises_value_error() -> None:
@@ -309,7 +329,11 @@ def test_readme_assets_dual_themes_spotlight_order_and_zero_reference_leftovers(
     assert "profile-tokyo-night-dark.svg" in readme
     assert "profile-tokyo-night-light.svg" in readme
 
-    # Guard against CommonMark 4-space indented code blocks inside <details> drawers.
+    # Guard against CommonMark 4-space indented code blocks inside <details> drawers
+    # and trailing whitespace before </picture></a> (avoids 2px blue underline tick).
+    assert not re.search(r"\s+</picture></a>", readme), (
+        "Remove trailing whitespace inside <a> before </picture></a>"
+    )
     for block in re.findall(r"<details>[\s\S]*?</details>", readme):
         for line in block.splitlines():
             assert not re.match(r"^[ ]{4,}", line), (
@@ -587,7 +611,7 @@ def test_private_showcase_zero_commits_and_escaping() -> None:
 def test_private_cards_layout_no_404_links_and_privacy_isolation() -> None:
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
     for anchor in re.findall(r"<a\b[^>]*>(?:(?!</a>)[\s\S])*</a>", readme):
-        assert "priv-" not in anchor, (
+        assert "priv-" not in anchor and "drawer-private-scene" not in anchor, (
             f"Private showcase card must not be wrapped in clickable link: {anchor}"
         )
 
@@ -603,12 +627,15 @@ def test_private_cards_layout_no_404_links_and_privacy_isolation() -> None:
         assert len(pill_rects) == 1
         assert float(pill_rects[0].attrib["x"]) > 170.0
 
-        if "relay-ai-browser" in priv_svg.name:
-            title_elems = [
-                e for e in root.iter() if e.tag.endswith("text") and e.attrib.get("y") == "54"
-            ]
-            assert len(title_elems) == 1
-            assert float(title_elems[0].attrib["font-size"]) <= 18.0
+    for scene_svg in sorted((REPO_ROOT / "assets").glob("drawer-private-scene-*.svg")):
+        text = scene_svg.read_text(encoding="utf-8")
+        assert "&#8599;" not in text, f"Private cyber scene {scene_svg.name} must not show link arrow"
+        root = ET.fromstring(text)
+        titles = [e for e in root.iter() if e.tag.endswith("text") and e.attrib.get("y") == "76"]
+        assert len(titles) == 2
+        long_title = next(e for e in titles if "relay-Ai-automation-browser" in (e.text or ""))
+        assert float(long_title.attrib["font-size"]) <= 17.5
+
 
     non_featured_private = [
         "detroitsol",
@@ -629,6 +656,59 @@ def test_private_cards_layout_no_404_links_and_privacy_isolation() -> None:
     joined = "\n".join(public_surface).lower()
     for secret_name in non_featured_private:
         assert secret_name.lower() not in joined, f"Unexpected private identifier leaked: {secret_name}"
+
+
+def test_animated_drawer_headers_and_cyberpunk_scene_features() -> None:
+    for mode in ("dark", "light"):
+        moon = (REPO_ROOT / "assets" / f"drawer-oss-moon-{mode}.svg").read_text(encoding="utf-8")
+        assert "moonDrift" in moon and "cloudDriftA" in moon and "8 PROJECTS" in moon
+
+        cyber_hdr = (REPO_ROOT / "assets" / f"drawer-private-cyber-{mode}.svg").read_text(encoding="utf-8")
+        assert "cyberRain" in cyber_hdr and "cyberWin" in cyber_hdr and "2 PRIVATE" in cyber_hdr
+
+        snake_hdr = (REPO_ROOT / "assets" / f"drawer-snake-neon-{mode}.svg").read_text(encoding="utf-8")
+        assert "snakeRun" in snake_hdr and "TOKYO NIGHT" in snake_hdr
+
+        cards_edge = [
+            {
+                "slug": "priv-a",
+                "title": 'App<&>"One',
+                "badge_accent": "tertiary",
+                "desc_lines": ("Line <1>", "Line &2", 'Line "3"'),
+                "pills": ["Python"],
+                "commits": 0,
+            },
+            {
+                "slug": "priv-b",
+                "title": "relay-Ai-automation-browser",
+                "badge_accent": "primary",
+                "desc_lines": ("A", "B", "C"),
+                "pills": ["Python", "LLMs"],
+                "commits": 1234,
+            },
+        ]
+        scene = generate_private_showcase.render_private_cyber_scene_svg(cards_edge, mode)
+        root = ET.fromstring(scene)
+        assert root.attrib.get("role") == "img"
+        assert "@media (prefers-reduced-motion: reduce)" in scene
+        assert "cyberRain" in scene and "&#8599;" not in scene
+        assert "&lt;&amp;&gt;&quot;One" in scene
+        assert ">PRIVATE<" in scene
+        assert "PRIVATE · 1,234 COMMITS" in scene
+
+        cards_one = [
+            {
+                "slug": "priv-c",
+                "title": "SingleCommitApp",
+                "badge_accent": "primary",
+                "desc_lines": ("One", "Two", "Three"),
+                "pills": ["Go"],
+                "commits": 1,
+            }
+        ]
+        scene_one = generate_private_showcase.render_private_cyber_scene_svg(cards_one, mode)
+        ET.fromstring(scene_one)
+        assert "PRIVATE · 1 COMMIT<" in scene_one
 
 
 def test_top_langs_include_private_and_workflow_and_3d_config() -> None:

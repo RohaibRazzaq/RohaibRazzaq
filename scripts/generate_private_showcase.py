@@ -18,6 +18,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from scripts.generate_profile_svgs import render_cyberpunk_backdrop
 from scripts.generate_top_langs import generate_top_langs_svgs, get_token, post_graphql
 from scripts.palette import (
     PALETTES,
@@ -61,13 +62,13 @@ PRIVATE_CARDS = [
         ),
         "pills": ["Flutter", "Dart", "Firebase"],
     },
+]
+
+PRIVATE_DRAWER_CARDS = [
     {
         "slug": "priv-saferweb-automation",
         "repo": "RohaibRazzaq/SaferWeb-Automation",
         "title": "SaferWeb-Automation",
-        "width": 412,
-        "height": 184,
-        "short_badge": False,
         "badge_accent": "tertiary",
         "desc_lines": (
             "Windows desktop campaign dashboard built for",
@@ -80,9 +81,6 @@ PRIVATE_CARDS = [
         "slug": "priv-relay-ai-browser",
         "repo": "RohaibRazzaq/relay-Ai-automation-browser",
         "title": "relay-Ai-automation-browser",
-        "width": 412,
-        "height": 184,
-        "short_badge": False,
         "badge_accent": "primary",
         "desc_lines": (
             "Unified async API gateway bridging web AI",
@@ -565,9 +563,8 @@ def _private_motif(slug: str, t: dict[str, str], width: int) -> tuple[str, str]:
     <circle cx="429" cy="124" r="4.2" fill="{fill}" stroke="{s}" stroke-width="1.7"/>"""
         return css, art
 
-    if slug == "priv-bgt-prismcart":
-        rx = width - 68
-        css = """
+    rx = width - 68
+    css = """
       .priv-float { animation: privFloat 3.8s ease-in-out infinite; }
       @keyframes privFloat {
         0%, 100% { transform: translateY(0); }
@@ -576,53 +573,13 @@ def _private_motif(slug: str, t: dict[str, str], width: int) -> tuple[str, str]:
       @media (prefers-reduced-motion: reduce) {
         .priv-float { animation: none; }
       }"""
-        art = f"""
+    art = f"""
     <rect x="{rx}" y="42" width="48" height="28" rx="6" fill="{fill}" stroke="{t["border"]}" stroke-width="1.2"/>
     <g class="priv-float">
       <polygon points="{rx + 15},48 {rx + 23},53 {rx + 15},58 {rx + 7},53" fill="{s}" fill-opacity="0.24" stroke="{s}" stroke-width="1.3"/>
       <line x1="{rx + 28}" y1="51" x2="{rx + 41}" y2="51" stroke="{p}" stroke-width="1.8" stroke-linecap="round"/>
       <line x1="{rx + 28}" y1="58" x2="{rx + 37}" y2="58" stroke="{t["muted"]}" stroke-width="1.6" stroke-linecap="round"/>
     </g>"""
-        return css, art
-
-    if slug == "priv-saferweb-automation":
-        css = """
-      .priv-scan { animation: privScan 3.6s ease-in-out infinite; }
-      @keyframes privScan {
-        0%, 100% { transform: translateY(0); opacity: 0.9; }
-        50% { transform: translateY(16px); opacity: 0.4; }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .priv-scan { animation: none; }
-      }"""
-        art = f"""
-    <rect x="332" y="42" width="56" height="32" rx="6" fill="{fill}" stroke="{t["border"]}" stroke-width="1.2"/>
-    <line x1="339" y1="50" x2="381" y2="50" stroke="{i}" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round"/>
-    <line x1="339" y1="57" x2="374" y2="57" stroke="{t["track"]}" stroke-width="1.7" stroke-linecap="round"/>
-    <line x1="339" y1="64" x2="367" y2="64" stroke="{t["track"]}" stroke-width="1.7" stroke-linecap="round"/>
-    <line class="priv-scan" x1="335" y1="47" x2="385" y2="47" stroke="{i}" stroke-width="1.7" stroke-linecap="round"/>"""
-        return css, art
-
-    css = """
-      .priv-hub { animation: privHub 3.2s ease-in-out infinite; transform-origin: 360px 58px; }
-      @keyframes privHub {
-        0%, 100% { opacity: 0.85; transform: scale(1); }
-        50% { opacity: 0.3; transform: scale(1.25); }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        .priv-hub { animation: none; }
-      }"""
-    art = f"""
-    <line x1="342" y1="46" x2="360" y2="58" stroke="{p}" stroke-opacity="0.4" stroke-width="1.4"/>
-    <line x1="378" y1="46" x2="360" y2="58" stroke="{s}" stroke-opacity="0.4" stroke-width="1.4"/>
-    <line x1="342" y1="70" x2="360" y2="58" stroke="{i}" stroke-opacity="0.4" stroke-width="1.4"/>
-    <line x1="378" y1="70" x2="360" y2="58" stroke="{pk}" stroke-opacity="0.4" stroke-width="1.4"/>
-    <circle class="priv-hub" cx="360" cy="58" r="9.5" stroke="{p}" stroke-width="1.1" fill="none"/>
-    <circle cx="360" cy="58" r="4.8" fill="{fill}" stroke="{p}" stroke-width="1.8"/>
-    <circle cx="342" cy="46" r="3.2" fill="{fill}" stroke="{p}" stroke-width="1.4"/>
-    <circle cx="378" cy="46" r="3.2" fill="{fill}" stroke="{s}" stroke-width="1.4"/>
-    <circle cx="342" cy="70" r="3.2" fill="{fill}" stroke="{i}" stroke-width="1.4"/>
-    <circle cx="378" cy="70" r="3.2" fill="{fill}" stroke="{pk}" stroke-width="1.4"/>"""
     return css, art
 
 
@@ -947,8 +904,93 @@ def render_activity_overview_svg(stats: dict, mode: str) -> str:
 """
 
 
+def render_private_cyber_scene_svg(cards_with_commits: list[dict], mode: str) -> str:
+    """Render 820x228 animated Cyberpunk skyline backdrop hosting floating private cards."""
+    t = PALETTES[mode]
+    cyber_css, cyber_art = render_cyberpunk_backdrop(
+        820, 228, x_offset=0, t=t, mode=mode, uid="scene"
+    )
+    panel_fill_op = "0.86" if mode == "dark" else "0.92"
+
+    panels: list[str] = []
+    for idx, card in enumerate(cards_with_commits[:2]):
+        px = 20 + idx * 398
+        py = 22
+        pw = 382
+        ph = 184
+        accent = t[card["badge_accent"]]
+        commits = int(card.get("commits") or 0)
+        title = str(card["title"])
+        desc = card["desc_lines"]
+
+        if commits == 1:
+            badge_text = "PRIVATE · 1 COMMIT"
+        elif commits > 1:
+            badge_text = f"PRIVATE · {commits:,} COMMITS"
+        else:
+            badge_text = "PRIVATE"
+
+        min_w = 84.0 if commits == 0 else 124.0
+        badge_w = round(max(min_w, len(badge_text) * 5.8 + 28.0), 1)
+        badge_x = round((px + pw - 16.0) - badge_w, 1)
+        badge_text_cx = round(badge_x + 19.0 + (badge_w - 21.0) / 2.0, 1)
+
+        title_size = "20" if len(title) <= 19 else "16.5"
+        pill_svg = render_pills(
+            card["pills"],
+            t,
+            start_x=float(px + 18),
+            y=float(py + 146),
+            gap=6.0,
+            max_right=float(px + pw - 38),
+        )
+        badge_lock = render_lock_glyph(badge_x + 7.5, float(py + 19.2), accent, scale=0.82)
+        corner_lock = render_lock_glyph(
+            float(px + pw - 30), float(py + 150), t["muted"], scale=1.05, opacity=0.78, show_keyhole=True
+        )
+
+        panels.append(
+            f'    <g>\n'
+            f'      <rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="12" fill="{t["bg0"]}" fill-opacity="{panel_fill_op}" stroke="{accent}" stroke-opacity="0.45" stroke-width="1"/>\n'
+            f'      <rect x="{badge_x:.1f}" y="{py + 15}" width="{badge_w:.1f}" height="19" rx="9.5" fill="{accent}" fill-opacity="{t["badge_bg_op"]}" stroke="{accent}" stroke-opacity="{t["badge_stroke_op"]}" stroke-width="1"/>\n'
+            f"{badge_lock}\n"
+            f'      <text x="{badge_text_cx:.1f}" y="{py + 27.5:.1f}" text-anchor="middle" class="mono" font-size="8.6" font-weight="600" letter-spacing="0.4" fill="{accent}">{xml_text(badge_text)}</text>\n'
+            f'      <text x="{px + 18}" y="{py + 54}" class="sans" font-size="{title_size}" font-weight="700" letter-spacing="-0.3" fill="{t["text"]}">{xml_text(title)}</text>\n'
+            f'      <text x="{px + 18}" y="{py + 82}" class="sans" font-size="11.3" fill="{t["subtext"]}">{xml_text(desc[0])}</text>\n'
+            f'      <text x="{px + 18}" y="{py + 99}" class="sans" font-size="11.3" fill="{t["subtext"]}">{xml_text(desc[1])}</text>\n'
+            f'      <text x="{px + 18}" y="{py + 116}" class="sans" font-size="11.3" fill="{t["subtext"]}">{xml_text(desc[2])}</text>\n'
+            f"{pill_svg}\n"
+            f"{corner_lock}\n"
+            f"    </g>"
+        )
+
+    names = ", ".join(str(c["title"]) for c in cards_with_commits[:2])
+    aria = f"More Private Production Systems ({names}) inside animated Tokyo Night cyberpunk scene"
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="820" height="228" viewBox="0 0 820 228" fill="none" role="img" aria-label="{xml_text(aria)}">
+  <defs>
+    <clipPath id="clipCyberScene_{mode}">
+      <rect x="0.5" y="0.5" width="819" height="227" rx="14"/>
+    </clipPath>
+    <style>
+      .sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }}
+      .mono {{ font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
+{cyber_css}
+    </style>
+  </defs>
+
+  <g clip-path="url(#clipCyberScene_{mode})">
+{cyber_art}
+{chr(10).join(panels)}
+  </g>
+
+  <rect x="0.5" y="0.5" width="819" height="227" rx="14" stroke="{t["border"]}" stroke-width="1"/>
+</svg>
+"""
+
+
 def main() -> None:
-    """Generate private Bento cards, OSS star Bento cards, overview SVGs, and all-repo Top Languages."""
+    """Generate private Bento cards, cyberpunk drawer scene, OSS Bento cards, overview SVGs, and Top Languages."""
     assets_dir = REPO_ROOT / "assets"
     cards_dir = assets_dir / "cards"
     cards_dir.mkdir(parents=True, exist_ok=True)
@@ -958,9 +1000,17 @@ def main() -> None:
     oss_stars = fetch_oss_star_counts(token)
     repo_counts = stats["repo_commit_counts"]
 
+    drawer_payload = [
+        {**card, "commits": int(repo_counts.get(card["repo"].lower(), 0))}
+        for card in PRIVATE_DRAWER_CARDS
+    ]
+
     for mode in ("dark", "light"):
         (assets_dir / f"activity-overview-{mode}.svg").write_text(
             render_activity_overview_svg(stats, mode), encoding="utf-8"
+        )
+        (assets_dir / f"drawer-private-scene-{mode}.svg").write_text(
+            render_private_cyber_scene_svg(drawer_payload, mode), encoding="utf-8"
         )
         for card in PRIVATE_CARDS:
             commits = int(repo_counts.get(card["repo"].lower(), 0))
@@ -975,7 +1025,7 @@ def main() -> None:
     lang_summary = ", ".join(f"{lang} {pct:.1f}%" for lang, pct in shares)
     stars_summary = ", ".join(f"{c['title']}={oss_stars.get(c['repo'].lower(), 0)}" for c in OSS_CONTRIB_CARDS)
     print(
-        f"Generated 4 private Bento cards, 6 OSS Bento cards ({stars_summary}), "
+        f"Generated 2 private Spotlight cards, cyberpunk private drawer scene SVGs, 6 OSS Bento cards ({stars_summary}), "
         f"activity-overview SVGs ({stats['total_commits']} commits: {stats['private_commits']} private / "
         f"{stats['public_commits']} public; {stats['yearly_total']} yearly; {stats['total_repos']} repos), "
         f"and top-langs ({repo_count} owned non-fork repos: {lang_summary})."
