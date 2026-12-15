@@ -309,6 +309,13 @@ def test_readme_assets_dual_themes_spotlight_order_and_zero_reference_leftovers(
     assert "profile-tokyo-night-dark.svg" in readme
     assert "profile-tokyo-night-light.svg" in readme
 
+    # Guard against CommonMark 4-space indented code blocks inside <details> drawers.
+    for block in re.findall(r"<details>[\s\S]*?</details>", readme):
+        for line in block.splitlines():
+            assert not re.match(r"^[ ]{4,}", line), (
+                f"4+ space indent inside <details> triggers CommonMark code block: {line!r}"
+            )
+
     forbidden = "SMAbbas" + "Hussain"
     self_path = Path(__file__).resolve()
     for path in REPO_ROOT.rglob("*"):

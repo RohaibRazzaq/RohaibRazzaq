@@ -326,7 +326,7 @@ def update_readme_links(readme_path: Path, merged: list[dict], opened: list[dict
             "All Public Upstream PRs</a>"
         )
 
-    replacement = "<!-- OSS_LINKS_START -->\n    " + " · ".join(segments) + "\n    <!-- OSS_LINKS_END -->"
+    replacement = "<!-- OSS_LINKS_START -->\n  " + " · ".join(segments) + "\n  <!-- OSS_LINKS_END -->"
     updated, count = re.subn(
         r"<!-- OSS_LINKS_START -->[\s\S]*?<!-- OSS_LINKS_END -->",
         replacement,
