@@ -1,4 +1,4 @@
-name: Update Public Top Languages
+name: Update Top Languages
 
 on:
   schedule:
@@ -19,14 +19,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Generate Top Languages SVGs (public repos)
+      - name: Generate Top Languages SVGs (preserve local all-repo snapshot if token unset)
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/generate_top_langs.py
+          PROFILE_STATS_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
+        run: |
+          if [ -z "$PROFILE_STATS_TOKEN" ]; then
+            echo "PROFILE_STATS_TOKEN not configured; preserving locally refreshed public+private Top Languages SVGs."
+            exit 0
+          fi
+          python scripts/generate_top_langs.py --include-private
 
       - name: Commit updated SVGs if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/top-langs-dark.svg assets/top-langs-light.svg
-          git diff --cached --quiet || (git commit -m "chore: refresh public top languages SVGs" && git push)
+          git diff --cached --quiet || (git commit -m "chore: refresh top languages SVGs" && git push)

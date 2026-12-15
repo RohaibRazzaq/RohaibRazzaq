@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Generate dual-theme Top Languages donut + bar chart SVGs across RohaibRazzaq public repos."""
+"""Generate dual-theme Top Languages donut + bar chart SVGs across RohaibRazzaq repositories."""
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import os
@@ -44,15 +45,69 @@ query($login: String!, $cursor: String) {
 }
 """
 
+ALL_REPOS_GRAPHQL_QUERY = """
+query($cursor: String) {
+  viewer {
+    repositories(first: 100, after: $cursor, isFork: false, ownerAffiliations: OWNER) {
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
+      nodes {
+        name
+        isPrivate
+        languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+          edges {
+            size
+            node {
+              name
+            }
+          }
+        }
+      }
+    }
+  }
+}
+"""
+
 
 def get_token() -> str:
-    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("METRICS_TOKEN")
-    if token and token.strip():
-        return token.strip()
+    """Return a GitHub API token from environment variables or local gh CLI."""
+    for env_name in ("PROFILE_STATS_TOKEN", "GITHUB_TOKEN", "METRICS_TOKEN"):
+        token = os.environ.get(env_name)
+        if token and token.strip():
+            return token.strip()
     out = subprocess.check_output(["gh", "auth", "token"], text=True).strip()
     if not out:
         raise RuntimeError("No GitHub token found via env or gh CLI.")
     return out
+
+
+def post_graphql(
+    token: str,
+    query: str,
+    variables: dict | None = None,
+    *,
+    user_agent: str = "rohaib-profile-top-langs",
+) -> dict:
+    """Execute a GitHub GraphQL query and return its parsed data payload."""
+    payload = json.dumps({"query": query, "variables": variables or {}}).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.github.com/graphql",
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "User-Agent": user_agent,
+        },
+    )
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+
+    if "errors" in data:
+        raise RuntimeError(f"GitHub GraphQL error: {data['errors']}")
+
+    return data["data"]
 
 
 def compute_shares(lang_bytes: dict[str, int]) -> list[tuple[str, float]]:
@@ -72,33 +127,26 @@ def compute_shares(lang_bytes: dict[str, int]) -> list[tuple[str, float]]:
     return shares
 
 
-def fetch_language_totals(token: str) -> tuple[list[tuple[str, float]], int]:
+def fetch_language_totals(
+    token: str, *, include_private: bool = False
+) -> tuple[list[tuple[str, float]], int]:
+    """Fetch language byte totals across owned repositories."""
     lang_bytes: dict[str, int] = {}
     repo_count = 0
     cursor: str | None = None
 
     while True:
-        payload = json.dumps(
-            {"query": GRAPHQL_QUERY, "variables": {"login": USERNAME, "cursor": cursor}}
-        ).encode("utf-8")
-        req = urllib.request.Request(
-            "https://api.github.com/graphql",
-            data=payload,
-            headers={
-                "Authorization": f"Bearer {token}",
-                "Content-Type": "application/json",
-                "User-Agent": "rohaib-profile-top-langs",
-            },
-        )
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
+        if include_private:
+            data = post_graphql(token, ALL_REPOS_GRAPHQL_QUERY, {"cursor": cursor})
+            conn = data["viewer"]["repositories"]
+        else:
+            data = post_graphql(token, GRAPHQL_QUERY, {"login": USERNAME, "cursor": cursor})
+            conn = data["user"]["repositories"]
 
-        if "errors" in data:
-            raise RuntimeError(f"GitHub GraphQL error: {data['errors']}")
-
-        conn = data["data"]["user"]["repositories"]
         for repo in conn["nodes"]:
-            if not repo or repo.get("isPrivate"):
+            if not repo:
+                continue
+            if not include_private and repo.get("isPrivate"):
                 continue
             # Exclude the profile README repo itself so SVG generators do not distort code shares.
             if str(repo.get("name", "")).lower() == USERNAME.lower():
@@ -115,9 +163,25 @@ def fetch_language_totals(token: str) -> tuple[list[tuple[str, float]], int]:
     return compute_shares(lang_bytes), repo_count
 
 
-def render_top_langs_svg(shares: list[tuple[str, float]], repo_count: int, mode: str) -> str:
+def render_top_langs_svg(
+    shares: list[tuple[str, float]],
+    repo_count: int,
+    mode: str,
+    *,
+    include_private: bool = False,
+) -> str:
+    """Render a dual-theme Top Languages donut and bar chart SVG."""
     t = PALETTES[mode]
     colors = LANG_COLORS[mode]
+
+    scope_label = "ALL REPOS" if include_private else "PUBLIC REPOS"
+    pill_x, pill_w = (246, 76) if include_private else (234, 88)
+    pill_cx = pill_x + pill_w / 2.0
+    aria_scope = (
+        "Top Languages across public and private repositories"
+        if include_private
+        else "Top Languages across public repositories"
+    )
 
     cx, cy, r = 264.0, 118.0, 46.0
     circ = 2.0 * math.pi * r
@@ -162,7 +226,7 @@ def render_top_langs_svg(shares: list[tuple[str, float]], repo_count: int, mode:
             f"</g>"
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="340" height="200" viewBox="0 0 340 200" fill="none" role="img" aria-label="Top Languages across public repositories">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="340" height="200" viewBox="0 0 340 200" fill="none" role="img" aria-label="{aria_scope}">
   <defs>
     <style>
       .sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }}
@@ -192,8 +256,8 @@ def render_top_langs_svg(shares: list[tuple[str, float]], repo_count: int, mode:
   <rect x="0.5" y="0.5" width="339" height="199" rx="10" fill="{t["bg0"]}" stroke="{t["border"]}" stroke-width="1"/>
 
   <text x="20" y="31" class="sans" font-size="15.5" font-weight="600" fill="{t["primary"]}">Top Languages</text>
-  <rect x="234" y="16" width="88" height="20" rx="10" fill="{t["pill_bg"]}" stroke="{t["pill_stroke"]}" stroke-width="1"/>
-  <text x="278" y="29.5" text-anchor="middle" class="mono" font-size="8.7" font-weight="600" letter-spacing="0.5" fill="{t["muted"]}">PUBLIC REPOS</text>
+  <rect x="{pill_x}" y="16" width="{pill_w}" height="20" rx="10" fill="{t["pill_bg"]}" stroke="{t["pill_stroke"]}" stroke-width="1"/>
+  <text x="{pill_cx:.1f}" y="29.5" text-anchor="middle" class="mono" font-size="8.7" font-weight="600" letter-spacing="0.5" fill="{t["muted"]}">{scope_label}</text>
 
 {chr(10).join(rows)}
 
@@ -208,20 +272,41 @@ def render_top_langs_svg(shares: list[tuple[str, float]], repo_count: int, mode:
 """
 
 
-def main() -> None:
-    assets_dir = REPO_ROOT / "assets"
-    assets_dir.mkdir(parents=True, exist_ok=True)
+def generate_top_langs_svgs(
+    token: str,
+    *,
+    include_private: bool = False,
+    assets_dir: Path | None = None,
+) -> tuple[list[tuple[str, float]], int]:
+    """Fetch language totals and write top-langs dark & light SVGs."""
+    target_dir = assets_dir or (REPO_ROOT / "assets")
+    target_dir.mkdir(parents=True, exist_ok=True)
 
-    token = get_token()
-    shares, repo_count = fetch_language_totals(token)
-
+    shares, repo_count = fetch_language_totals(token, include_private=include_private)
     for mode in ("dark", "light"):
-        (assets_dir / f"top-langs-{mode}.svg").write_text(
-            render_top_langs_svg(shares, repo_count, mode), encoding="utf-8"
+        (target_dir / f"top-langs-{mode}.svg").write_text(
+            render_top_langs_svg(shares, repo_count, mode, include_private=include_private),
+            encoding="utf-8",
         )
+    return shares, repo_count
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate Top Languages dark & light SVGs.")
+    parser.add_argument(
+        "--include-private",
+        action="store_true",
+        help="Include private owned non-fork repositories via viewer GraphQL query.",
+    )
+    args = parser.parse_args()
+
+    include_private = args.include_private or bool(os.environ.get("PROFILE_STATS_TOKEN", "").strip())
+    token = get_token()
+    shares, repo_count = generate_top_langs_svgs(token, include_private=include_private)
 
     summary = ", ".join(f"{lang} {pct:.1f}%" for lang, pct in shares)
-    print(f"Generated top-langs dark & light SVGs ({repo_count} repos): {summary}")
+    scope = "all" if include_private else "public"
+    print(f"Generated top-langs dark & light SVGs ({repo_count} {scope} repos): {summary}")
 
 
 if __name__ == "__main__":

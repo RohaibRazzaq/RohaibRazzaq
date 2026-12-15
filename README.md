@@ -110,6 +110,40 @@
 
 <br />
 
+## Private &amp; Production Systems
+
+<div align="center">
+  <sub>Selected private repositories — live commit counts from default-branch history while source code remains private.</sub>
+  <br /><br />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/priv-getting-backlinks-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/cards/priv-getting-backlinks-light.svg" />
+    <img alt="getting-backlinks — Private Outreach &amp; Lead-Mining Engine" src="./assets/cards/priv-getting-backlinks-dark.svg" width="402" />
+  </picture>
+  &nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/priv-bgt-prismcart-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/cards/priv-bgt-prismcart-light.svg" />
+    <img alt="BGT-PrismCart — Private Flutter &amp; Firebase Retail Platform" src="./assets/cards/priv-bgt-prismcart-dark.svg" width="402" />
+  </picture>
+
+  <br />
+
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/priv-saferweb-automation-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/cards/priv-saferweb-automation-light.svg" />
+    <img alt="SaferWeb-Automation — Private Windows FMCSA Automation Dashboard" src="./assets/cards/priv-saferweb-automation-dark.svg" width="402" />
+  </picture>
+  &nbsp;
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/priv-relay-ai-browser-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/cards/priv-relay-ai-browser-light.svg" />
+    <img alt="relay-Ai-automation-browser — Private Async AI Browser Gateway" src="./assets/cards/priv-relay-ai-browser-dark.svg" width="402" />
+  </picture>
+</div>
+
+<br />
+
 ## Tech Stack
 
 <div align="center">
@@ -179,6 +213,14 @@
   <br /><br />
 
   <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-overview-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/activity-overview-light.svg" />
+    <img alt="Combined public and private engineering activity overview" src="./assets/activity-overview-dark.svg" width="810" />
+  </picture>
+
+  <br />
+
+  <picture>
     <source
       media="(prefers-color-scheme: dark)"
       srcset="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=RohaibRazzaq&name=Rohaib%20Razzaq&theme=github_dark&bg_color=0d1117&border_color=233042&title_color=38bdf8&text_color=e6edf3&icon_color=34d399&chart_color=38bdf8&animation=load"
@@ -215,7 +257,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/top-langs-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/top-langs-light.svg" />
-    <img alt="Top Languages across public repositories" src="./assets/top-langs-dark.svg" height="190" />
+    <img alt="Top Languages across public and private repositories" src="./assets/top-langs-dark.svg" height="190" />
   </picture>
 
   <br /><br />

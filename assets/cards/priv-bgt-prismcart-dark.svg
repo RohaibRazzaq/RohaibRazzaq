@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="184" viewBox="0 0 412 184" fill="none" role="img" aria-label="BGT-PrismCart — PRIVATE · 92 COMMITS">
+  <defs>
+    <linearGradient id="bg_priv-bgt-prismcart_dark" x1="0" y1="0" x2="412" y2="184" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#111c2b"/>
+    </linearGradient>
+    <radialGradient id="glow_priv-bgt-prismcart_dark" cx="85%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clip_priv-bgt-prismcart_dark">
+      <rect x="0.5" y="0.5" width="411" height="183" rx="13"/>
+    </clipPath>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+      .priv-float { animation: privFloat 3.8s ease-in-out infinite; }
+      @keyframes privFloat {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-3px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .priv-float { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#clip_priv-bgt-prismcart_dark)">
+    <rect x="0.5" y="0.5" width="411" height="183" rx="13" fill="url(#bg_priv-bgt-prismcart_dark)"/>
+    <rect x="0" y="0" width="412" height="184" fill="url(#glow_priv-bgt-prismcart_dark)"/>
+
+    <!-- Eyebrow -->
+    <circle cx="24" cy="27" r="3" fill="#34d399"/>
+    <text x="33" y="30" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.9" fill="#34d399">MOBILE · E-COMMERCE</text>
+
+    <!-- Private Commit Pill Badge -->
+    <rect x="246.0" y="17" width="146.0" height="19" rx="9.5" fill="#34d399" fill-opacity="0.10" stroke="#34d399" stroke-opacity="0.28" stroke-width="1"/>
+    <g transform="translate(254.5, 21.5)">
+      <path d="M2.5 4.2V3.1a2 2 0 1 1 4 0v1.1" stroke="#34d399" stroke-width="1.15" stroke-linecap="round"/>
+      <rect x="1.3" y="4.2" width="6.4" height="4.8" rx="1.2" stroke="#34d399" stroke-width="1.15"/>
+    </g>
+    <text x="328.0" y="29.5" text-anchor="middle" class="mono" font-size="8.6" font-weight="600" letter-spacing="0.4" fill="#34d399">PRIVATE · 92 COMMITS</text>
+
+    <!-- Title -->
+    <text x="20" y="61" class="sans" font-size="22" font-weight="700" letter-spacing="-0.3" fill="#e6edf3">BGT-PrismCart</text>
+
+    <!-- Bespoke Visual Motif -->
+
+    <rect x="334" y="44" width="52" height="32" rx="7" fill="#0d1117" stroke="#233042" stroke-width="1.3"/>
+    <g class="priv-float">
+      <polygon points="351,51 360,56 351,61 342,56" fill="#34d399" fill-opacity="0.22" stroke="#34d399" stroke-width="1.4"/>
+      <line x1="365" y1="54" x2="379" y2="54" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+      <line x1="365" y1="61" x2="375" y2="61" stroke="#8b949e" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+
+    <!-- Description -->
+    <text x="20" y="95" class="sans" font-size="11.6" fill="#94a3b8">Flutter &amp; Firebase retail store platform with</text>
+    <text x="20" y="112" class="sans" font-size="11.6" fill="#94a3b8">customer storefront, super-admin console, and</text>
+    <text x="20" y="129" class="sans" font-size="11.6" fill="#94a3b8">E-Robo AI assistant with Urdu voice shopping.</text>
+
+    <!-- Tech Pills -->
+    <rect x="20.0" y="148" width="56.6" height="21" rx="6" fill="#141e2e" stroke="#26354a" stroke-width="1"/><text x="48.3" y="162" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#e6edf3">Flutter</text>
+    <rect x="82.6" y="148" width="39.2" height="21" rx="6" fill="#141e2e" stroke="#26354a" stroke-width="1"/><text x="102.2" y="162" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#e6edf3">Dart</text>
+    <rect x="127.8" y="148" width="62.4" height="21" rx="6" fill="#141e2e" stroke="#26354a" stroke-width="1"/><text x="159.0" y="162" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#e6edf3">Firebase</text>
+    <rect x="196.2" y="148" width="56.6" height="21" rx="6" fill="#141e2e" stroke="#26354a" stroke-width="1"/><text x="224.5" y="162" text-anchor="middle" class="mono" font-size="9.6" font-weight="500" fill="#e6edf3">AI Chat</text>
+
+    <!-- Bottom-Right Private Lock Indicator -->
+    <g transform="translate(378, 151)" opacity="0.72">
+      <path d="M3.5 5.6V4a2.7 2.7 0 0 1 5.4 0v1.6" stroke="#8b949e" stroke-width="1.35" stroke-linecap="round"/>
+      <rect x="1.8" y="5.6" width="8.8" height="6.8" rx="1.7" stroke="#8b949e" stroke-width="1.35"/>
+      <circle cx="6.2" cy="9" r="0.9" fill="#8b949e"/>
+    </g>
+  </g>
+
+  <rect x="0.5" y="0.5" width="411" height="183" rx="13" stroke="#233042" stroke-width="1"/>
+</svg>

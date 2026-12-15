@@ -16,7 +16,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from scripts import generate_oss_card, generate_top_langs, palette
+from scripts import generate_oss_card, generate_private_showcase, generate_top_langs, palette
 
 EXPECTED_SVGS = [
     "assets/hero-dark.svg",
@@ -25,6 +25,8 @@ EXPECTED_SVGS = [
     "assets/footer-light.svg",
     "assets/top-langs-dark.svg",
     "assets/top-langs-light.svg",
+    "assets/activity-overview-dark.svg",
+    "assets/activity-overview-light.svg",
     "assets/cards/rahpdf-dark.svg",
     "assets/cards/rahpdf-light.svg",
     "assets/cards/beacon-dark.svg",
@@ -37,6 +39,14 @@ EXPECTED_SVGS = [
     "assets/cards/recipe-finder-light.svg",
     "assets/cards/oss-dark.svg",
     "assets/cards/oss-light.svg",
+    "assets/cards/priv-getting-backlinks-dark.svg",
+    "assets/cards/priv-getting-backlinks-light.svg",
+    "assets/cards/priv-bgt-prismcart-dark.svg",
+    "assets/cards/priv-bgt-prismcart-light.svg",
+    "assets/cards/priv-saferweb-automation-dark.svg",
+    "assets/cards/priv-saferweb-automation-light.svg",
+    "assets/cards/priv-relay-ai-browser-dark.svg",
+    "assets/cards/priv-relay-ai-browser-light.svg",
 ]
 
 
@@ -53,7 +63,7 @@ def _fake_urlopen(payload: dict):
     return lambda *_args, **_kwargs: _Resp(raw)
 
 
-def test_all_18_svgs_exist_parse_and_respect_reduced_motion() -> None:
+def test_all_28_svgs_exist_parse_and_respect_reduced_motion() -> None:
     actual = sorted(p.relative_to(REPO_ROOT).as_posix() for p in (REPO_ROOT / "assets").rglob("*.svg"))
     assert actual == sorted(EXPECTED_SVGS)
 
@@ -257,3 +267,301 @@ def test_readme_assets_dual_themes_and_zero_reference_leftovers() -> None:
         ):
             content = path.read_text(encoding="utf-8", errors="ignore")
             assert forbidden not in content, f"Leftover reference handle in {path}"
+
+
+def test_private_showcase_ownership_and_sha_deduplication() -> None:
+    def router(req, **_kwargs):
+        body = json.loads(req.data.decode("utf-8"))
+        q = body["query"]
+        if "contributionsCollection" in q:
+            payload = {
+                "data": {
+                    "viewer": {
+                        "id": "U_VIEWER",
+                        "login": "RohaibRazzaq",
+                        "contributionsCollection": {
+                            "totalCommitContributions": 20,
+                            "restrictedContributionsCount": 90,
+                            "contributionCalendar": {"totalContributions": 120},
+                        },
+                    }
+                }
+            }
+        elif "ownerAffiliations: [OWNER]" in q:
+            payload = {
+                "data": {
+                    "viewer": {
+                        "repositories": {
+                            "pageInfo": {"hasNextPage": False, "endCursor": None},
+                            "nodes": [
+                                {
+                                    "nameWithOwner": "RohaibRazzaq/getting-backlinks",
+                                    "isPrivate": True,
+                                    "owner": {"login": "RohaibRazzaq"},
+                                    "defaultBranchRef": {
+                                        "name": "main",
+                                        "target": {
+                                            "history": {
+                                                "totalCount": 4,
+                                                "pageInfo": {"hasNextPage": True, "endCursor": "c2"},
+                                                "nodes": [{"oid": "c1"}, {"oid": "c2"}],
+                                            }
+                                        },
+                                    },
+                                },
+                                {
+                                    "nameWithOwner": "RohaibRazzaq/pub-app",
+                                    "isPrivate": False,
+                                    "owner": {"login": "RohaibRazzaq"},
+                                    "defaultBranchRef": {
+                                        "name": "main",
+                                        "target": {
+                                            "history": {
+                                                "totalCount": 2,
+                                                "pageInfo": {"hasNextPage": False, "endCursor": None},
+                                                "nodes": [{"oid": "p1"}, {"oid": "p2"}],
+                                            }
+                                        },
+                                    },
+                                },
+                                {
+                                    "nameWithOwner": "RohaibRazzaq/empty-priv",
+                                    "isPrivate": True,
+                                    "owner": {"login": "RohaibRazzaq"},
+                                    "defaultBranchRef": None,
+                                },
+                            ],
+                        }
+                    }
+                }
+            }
+        elif "ownerAffiliations: [COLLABORATOR, ORGANIZATION_MEMBER]" in q:
+            payload = {
+                "data": {
+                    "viewer": {
+                        "repositories": {
+                            "pageInfo": {"hasNextPage": False, "endCursor": None},
+                            "nodes": [
+                                {
+                                    "nameWithOwner": "OrgA/mirror-backlinks",
+                                    "isPrivate": True,
+                                    "owner": {"login": "OrgA"},
+                                    "defaultBranchRef": {
+                                        "name": "main",
+                                        "target": {
+                                            "history": {
+                                                "totalCount": 2,
+                                                "pageInfo": {"hasNextPage": False, "endCursor": None},
+                                                "nodes": [{"oid": "c1"}, {"oid": "u5"}],
+                                            }
+                                        },
+                                    },
+                                },
+                                {
+                                    "nameWithOwner": "OrgB/zero-mine",
+                                    "isPrivate": True,
+                                    "owner": {"login": "OrgB"},
+                                    "defaultBranchRef": {
+                                        "name": "main",
+                                        "target": {
+                                            "history": {
+                                                "totalCount": 0,
+                                                "pageInfo": {"hasNextPage": False, "endCursor": None},
+                                                "nodes": [],
+                                            }
+                                        },
+                                    },
+                                },
+                                {
+                                    "nameWithOwner": "OrgC/pub-collab",
+                                    "isPrivate": False,
+                                    "owner": {"login": "OrgC"},
+                                    "defaultBranchRef": {
+                                        "name": "main",
+                                        "target": {
+                                            "history": {
+                                                "totalCount": 1,
+                                                "pageInfo": {"hasNextPage": False, "endCursor": None},
+                                                "nodes": [{"oid": "pc1"}],
+                                            }
+                                        },
+                                    },
+                                },
+                            ],
+                        }
+                    }
+                }
+            }
+        else:
+            payload = {
+                "data": {
+                    "repository": {
+                        "defaultBranchRef": {
+                            "target": {
+                                "history": {
+                                    "pageInfo": {"hasNextPage": False, "endCursor": None},
+                                    "nodes": [{"oid": "c3"}, {"oid": "c4"}],
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        return _fake_urlopen(payload)()
+
+    with patch("urllib.request.urlopen", side_effect=router):
+        stats = generate_private_showcase.fetch_private_and_combined_stats("tok")
+
+    assert stats["repo_commit_counts"]["rohaibrazzaq/getting-backlinks"] == 4
+    assert stats["repo_commit_counts"]["orga/mirror-backlinks"] == 2
+    assert stats["private_commits"] == 5
+    assert stats["public_commits"] == 3
+    assert stats["total_commits"] == 8
+    assert stats["private_share_pct"] == 62
+    assert stats["yearly_total"] == 120
+    assert stats["yearly_private"] == 90
+    assert stats["yearly_public"] == 30
+    assert stats["total_private_repos"] == 3
+    assert stats["total_public_repos"] == 2
+    assert stats["total_repos"] == 5
+
+
+def test_private_showcase_zero_commits_and_escaping() -> None:
+    zero_stats = {
+        "private_commits": 0,
+        "public_commits": 0,
+        "total_commits": 0,
+        "private_share_pct": 0,
+        "yearly_total": 0,
+        "yearly_private": 0,
+        "yearly_public": 0,
+        "total_private_repos": 0,
+        "total_public_repos": 0,
+        "total_repos": 0,
+        "updated_date": "2026-12-15",
+    }
+    for mode in ("dark", "light"):
+        overview = generate_private_showcase.render_activity_overview_svg(zero_stats, mode)
+        root = ET.fromstring(overview)
+        assert root.attrib.get("role") == "img"
+        assert "@media (prefers-reduced-motion: reduce)" in overview
+        assert ">0%<" in overview
+
+        card_zero = generate_private_showcase.render_private_card(
+            slug="priv-getting-backlinks",
+            title='App<&>"One',
+            eyebrow="A & B",
+            badge_accent="primary",
+            desc_lines=("Line <1>", "Line &2", 'Line "3"'),
+            pills=["Python"],
+            commits=0,
+            mode=mode,
+        )
+        ET.fromstring(card_zero)
+        assert "&lt;&amp;&gt;&quot;One" in card_zero
+        assert ">PRIVATE<" in card_zero
+
+        card_one = generate_private_showcase.render_private_card(
+            slug="priv-bgt-prismcart",
+            title="SoloRepo",
+            eyebrow="MOBILE",
+            badge_accent="secondary",
+            desc_lines=("One", "Two", "Three"),
+            pills=["Dart"],
+            commits=1,
+            mode=mode,
+        )
+        ET.fromstring(card_one)
+        assert "PRIVATE · 1 COMMIT<" in card_one
+
+
+def test_private_cards_layout_no_404_links_and_privacy_isolation() -> None:
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    assert re.search(r"<a\b[^>]*>[\s\S]*?priv-[\s\S]*?</a>", readme) is None, (
+        "Private showcase cards must not be wrapped in clickable links"
+    )
+
+    for priv_svg in sorted((REPO_ROOT / "assets" / "cards").glob("priv-*.svg")):
+        text = priv_svg.read_text(encoding="utf-8")
+        assert "&#8599;" not in text, f"Private card {priv_svg.name} should not show external link arrow"
+        root = ET.fromstring(text)
+        # Ensure top-right commit pill stays cleanly right of the eyebrow
+        pill_rects = [
+            e
+            for e in root.iter()
+            if e.tag.endswith("rect") and e.attrib.get("y") == "17" and e.attrib.get("height") == "19"
+        ]
+        assert len(pill_rects) == 1
+        assert float(pill_rects[0].attrib["x"]) > 180.0
+
+        if "relay-ai-browser" in priv_svg.name:
+            title_elems = [
+                e
+                for e in root.iter()
+                if e.tag.endswith("text") and e.attrib.get("y") == "61"
+            ]
+            assert len(title_elems) == 1
+            assert float(title_elems[0].attrib["font-size"]) <= 18.0
+
+    # Ensure unapproved private repo names and collaborator handles are never leaked
+    non_featured_private = [
+        "detroitsol",
+        "pdf_editor_cc",
+        "HandleIT",
+        "CryptoSentry",
+        "BitBashOwn",
+        "petzbe",
+        "Content_pipeline",
+        "pochuyev123-afk",
+        "zainsaleh230",
+        "HaseebAther",
+        "CryinMonk",
+    ]
+    public_surface = [readme] + [
+        p.read_text(encoding="utf-8") for p in (REPO_ROOT / "assets").rglob("*.svg")
+    ]
+    joined = "\n".join(public_surface).lower()
+    for secret_name in non_featured_private:
+        assert secret_name.lower() not in joined, f"Unexpected private identifier leaked: {secret_name}"
+
+
+def test_top_langs_include_private_and_workflow_guard() -> None:
+    viewer_payload = {
+        "data": {
+            "viewer": {
+                "repositories": {
+                    "pageInfo": {"hasNextPage": False, "endCursor": None},
+                    "nodes": [
+                        {
+                            "name": "RohaibRazzaq",
+                            "isPrivate": False,
+                            "languages": {"edges": [{"size": 99999, "node": {"name": "Python"}}]},
+                        },
+                        {
+                            "name": "priv-core",
+                            "isPrivate": True,
+                            "languages": {
+                                "edges": [
+                                    {"size": 700, "node": {"name": "Dart"}},
+                                    {"size": 300, "node": {"name": "PLpgSQL"}},
+                                ]
+                            },
+                        },
+                    ],
+                }
+            }
+        }
+    }
+    with patch("urllib.request.urlopen", side_effect=_fake_urlopen(viewer_payload)):
+        shares, count = generate_top_langs.fetch_language_totals("tok", include_private=True)
+
+    assert count == 1
+    assert [name for name, _ in shares] == ["Dart", "PLpgSQL"]
+    svg = generate_top_langs.render_top_langs_svg(shares, count, "dark", include_private=True)
+    root = ET.fromstring(svg)
+    assert "ALL REPOS" in svg
+    assert root.attrib.get("aria-label") == "Top Languages across public and private repositories"
+
+    workflow_text = (REPO_ROOT / ".github" / "workflows" / "top-langs.yml").read_text(encoding="utf-8")
+    assert "PROFILE_STATS_TOKEN" in workflow_text
+    assert 'if [ -z "$PROFILE_STATS_TOKEN" ]' in workflow_text
