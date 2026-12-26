@@ -312,8 +312,8 @@ def test_readme_assets_dual_themes_spotlight_order_and_zero_reference_leftovers(
         assert "prefers-color-scheme: dark" in pic, f"<picture> #{idx} missing dark source"
         assert "prefers-color-scheme: light" in pic, f"<picture> #{idx} missing light source"
 
-    # Verify Top 6 Spotlight Priority order sits strictly before expandable drawers.
-    spotlight_head = readme.split("<details>", 1)[0]
+    # Verify Top 6 Spotlight Priority order sits strictly before expanded section headers.
+    spotlight_head = readme.split("drawer-oss-moon", 1)[0]
     expected_spotlight = [
         "priv-getting-backlinks",
         "priv-bgt-prismcart",
@@ -329,16 +329,13 @@ def test_readme_assets_dual_themes_spotlight_order_and_zero_reference_leftovers(
     assert "profile-tokyo-night-dark.svg" in readme
     assert "profile-tokyo-night-light.svg" in readme
 
-    # Guard against CommonMark 4-space indented code blocks inside <details> drawers
-    # and trailing whitespace before </picture></a> (avoids 2px blue underline tick).
+    # Guard against native <details>/<summary> disclosure arrows and trailing whitespace
+    # before </picture></a> (avoids 2px blue underline tick).
+    assert "<details>" not in readme
+    assert "<summary>" not in readme
     assert not re.search(r"\s+</picture></a>", readme), (
         "Remove trailing whitespace inside <a> before </picture></a>"
     )
-    for block in re.findall(r"<details>[\s\S]*?</details>", readme):
-        for line in block.splitlines():
-            assert not re.match(r"^[ ]{4,}", line), (
-                f"4+ space indent inside <details> triggers CommonMark code block: {line!r}"
-            )
 
     forbidden = "SMAbbas" + "Hussain"
     self_path = Path(__file__).resolve()
@@ -662,12 +659,15 @@ def test_animated_drawer_headers_and_cyberpunk_scene_features() -> None:
     for mode in ("dark", "light"):
         moon = (REPO_ROOT / "assets" / f"drawer-oss-moon-{mode}.svg").read_text(encoding="utf-8")
         assert "moonDrift" in moon and "cloudDriftA" in moon and "8 PROJECTS" in moon
+        assert "click to expand" not in moon and 'class="chev"' not in moon
 
         cyber_hdr = (REPO_ROOT / "assets" / f"drawer-private-cyber-{mode}.svg").read_text(encoding="utf-8")
         assert "cyberRain" in cyber_hdr and "cyberWin" in cyber_hdr and "2 PRIVATE" in cyber_hdr
+        assert "click to expand" not in cyber_hdr and 'class="chev"' not in cyber_hdr
 
         snake_hdr = (REPO_ROOT / "assets" / f"drawer-snake-neon-{mode}.svg").read_text(encoding="utf-8")
         assert "snakeRun" in snake_hdr and "TOKYO NIGHT" in snake_hdr
+        assert "click to expand" not in snake_hdr and 'class="chev"' not in snake_hdr
 
         cards_edge = [
             {

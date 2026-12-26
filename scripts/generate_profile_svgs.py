@@ -722,7 +722,7 @@ def render_drawer_oss_moon_svg(mode: str) -> str:
         for sx, sy, sr, dur, del_s in stars
     )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="804" height="92" viewBox="0 0 804 92" fill="none" role="img" aria-label="More Open-Source &amp; Public Builds — 8 projects, click to expand">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="804" height="92" viewBox="0 0 804 92" fill="none" role="img" aria-label="More Open-Source &amp; Public Builds — 8 projects">
   <defs>
     <linearGradient id="moonSky_{mode}" x1="0" y1="0" x2="804" y2="92" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{sky_mid}"/>
@@ -750,7 +750,6 @@ def render_drawer_oss_moon_svg(mode: str) -> str:
       .cloud-a {{ animation: cloudDriftA 37s linear infinite; }}
       .cloud-b {{ animation: cloudDriftB 29s linear infinite; }}
       .cloud-c {{ animation: cloudDriftC 19s ease-in-out infinite; }}
-      .chev {{ animation: chevBob 2.6s ease-in-out infinite; }}
       @keyframes starTwinkle {{
         0%, 100% {{ opacity: 0.9; }}
         50% {{ opacity: 0.2; }}
@@ -773,12 +772,8 @@ def render_drawer_oss_moon_svg(mode: str) -> str:
         0%, 100% {{ transform: translate(0px, 0px); opacity: 0.34; }}
         50% {{ transform: translate(38px, -5px); opacity: 0.16; }}
       }}
-      @keyframes chevBob {{
-        0%, 100% {{ transform: translateY(0); }}
-        50% {{ transform: translateY(2px); }}
-      }}
       @media (prefers-reduced-motion: reduce) {{
-        .moon-star, .moon-orb, .cloud-a, .cloud-b, .cloud-c, .chev {{ animation: none; }}
+        .moon-star, .moon-orb, .cloud-a, .cloud-b, .cloud-c {{ animation: none; }}
       }}
     </style>
   </defs>
@@ -816,12 +811,11 @@ def render_drawer_oss_moon_svg(mode: str) -> str:
     <rect x="0" y="0" width="540" height="92" fill="url(#moonScrim_{mode})"/>
     <rect x="1" y="18" width="3.5" height="56" rx="1.75" fill="{t["secondary"]}"/>
     <text x="24" y="42" class="sans" font-size="16.5" font-weight="700" fill="{t["text"]}">More Open-Source &amp; Public Builds</text>
-    <text x="24" y="63" class="sans" font-size="11.5" fill="{t["subtext"]}">8 contributed &amp; flagship public repositories — click to expand</text>
+    <text x="24" y="63" class="sans" font-size="11.5" fill="{t["subtext"]}">8 contributed &amp; flagship public repositories</text>
 
-    <!-- Right Count Pill + Chevron -->
-    <rect x="646" y="34" width="104" height="24" rx="12" fill="{t["surface"]}" fill-opacity="0.92" stroke="{t["pill_stroke"]}" stroke-width="1"/>
-    <text x="698" y="49.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="600" letter-spacing="0.5" fill="{t["secondary"]}">8 PROJECTS</text>
-    <polyline class="chev" points="766,42 772,49 778,42" stroke="{t["secondary"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- Right Count Pill -->
+    <rect x="676" y="34" width="104" height="24" rx="12" fill="{t["surface"]}" fill-opacity="0.92" stroke="{t["pill_stroke"]}" stroke-width="1"/>
+    <text x="728" y="49.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="600" letter-spacing="0.5" fill="{t["secondary"]}">8 PROJECTS</text>
   </g>
 
   <rect x="0.5" y="0.5" width="803" height="91" rx="12" stroke="{t["border"]}" stroke-width="1"/>
@@ -835,9 +829,9 @@ def render_drawer_private_cyber_svg(mode: str) -> str:
     extra_css, backdrop_art = render_cyberpunk_backdrop(
         804, 92, x_offset=415, t=t, mode=mode, uid="hdr"
     )
-    lock_svg = render_lock_glyph(658.5, 39.2, t["pink"], scale=0.9)
+    lock_svg = render_lock_glyph(688.5, 39.2, t["pink"], scale=0.9)
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="804" height="92" viewBox="0 0 804 92" fill="none" role="img" aria-label="More Private Production Systems — 2 projects, click to expand">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="804" height="92" viewBox="0 0 804 92" fill="none" role="img" aria-label="More Private Production Systems — 2 projects">
   <defs>
     <linearGradient id="cyberScrim_{mode}" x1="0" y1="0" x2="540" y2="0" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{t["bg0"]}" stop-opacity="0.97"/>
@@ -850,15 +844,7 @@ def render_drawer_private_cyber_svg(mode: str) -> str:
     <style>
       .sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }}
       .mono {{ font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
-      .chev {{ animation: cyberChev 2.6s ease-in-out infinite; }}
-      @keyframes cyberChev {{
-        0%, 100% {{ transform: translateY(0); }}
-        50% {{ transform: translateY(2px); }}
-      }}
 {extra_css}
-      @media (prefers-reduced-motion: reduce) {{
-        .chev {{ animation: none; }}
-      }}
     </style>
   </defs>
 
@@ -868,12 +854,11 @@ def render_drawer_private_cyber_svg(mode: str) -> str:
     <rect x="0" y="0" width="540" height="92" fill="url(#cyberScrim_{mode})"/>
     <rect x="1" y="18" width="3.5" height="56" rx="1.75" fill="{t["pink"]}"/>
     <text x="24" y="42" class="sans" font-size="16.5" font-weight="700" fill="{t["text"]}">More Private Production Systems</text>
-    <text x="24" y="63" class="sans" font-size="11.5" fill="{t["subtext"]}">SaferWeb-Automation &amp; relay-Ai-automation-browser — click to expand</text>
+    <text x="24" y="63" class="sans" font-size="11.5" fill="{t["subtext"]}">SaferWeb-Automation &amp; relay-Ai-automation-browser</text>
 
-    <rect x="646" y="34" width="104" height="24" rx="12" fill="{t["surface"]}" fill-opacity="0.92" stroke="{t["pink"]}" stroke-opacity="0.48" stroke-width="1"/>
+    <rect x="676" y="34" width="104" height="24" rx="12" fill="{t["surface"]}" fill-opacity="0.92" stroke="{t["pink"]}" stroke-opacity="0.48" stroke-width="1"/>
 {lock_svg}
-    <text x="706" y="49.5" text-anchor="middle" class="mono" font-size="9.1" font-weight="600" letter-spacing="0.5" fill="{t["pink"]}">2 PRIVATE</text>
-    <polyline class="chev" points="766,42 772,49 778,42" stroke="{t["pink"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <text x="736" y="49.5" text-anchor="middle" class="mono" font-size="9.1" font-weight="600" letter-spacing="0.5" fill="{t["pink"]}">2 PRIVATE</text>
   </g>
 
   <rect x="0.5" y="0.5" width="803" height="91" rx="12" stroke="{t["border"]}" stroke-width="1"/>
@@ -894,7 +879,7 @@ def render_drawer_snake_neon_svg(mode: str) -> str:
                 f'<rect x="{cx}" y="{cy}" width="11" height="11" rx="2.5" fill="{fill}" stroke="{t["border"]}" stroke-width="0.7"/>'
             )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="804" height="76" viewBox="0 0 804 76" fill="none" role="img" aria-label="Animated Contribution Snake (Tokyo Night) — click to expand">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="804" height="76" viewBox="0 0 804 76" fill="none" role="img" aria-label="Animated Contribution Snake (Tokyo Night)">
   <defs>
     <linearGradient id="snakeBg_{mode}" x1="0" y1="0" x2="804" y2="76" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="{t["bg0"]}"/>
@@ -911,17 +896,12 @@ def render_drawer_snake_neon_svg(mode: str) -> str:
       .sans {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }}
       .mono {{ font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }}
       .snake-path {{ stroke-dasharray: 54 220; animation: snakeRun 4.6s linear infinite; }}
-      .chev {{ animation: snakeChev 2.6s ease-in-out infinite; }}
       @keyframes snakeRun {{
         from {{ stroke-dashoffset: 274; }}
         to {{ stroke-dashoffset: 0; }}
       }}
-      @keyframes snakeChev {{
-        0%, 100% {{ transform: translateY(0); }}
-        50% {{ transform: translateY(2px); }}
-      }}
       @media (prefers-reduced-motion: reduce) {{
-        .snake-path, .chev {{ animation: none; }}
+        .snake-path {{ animation: none; }}
       }}
     </style>
   </defs>
@@ -931,16 +911,15 @@ def render_drawer_snake_neon_svg(mode: str) -> str:
     <rect x="1" y="15" width="3.5" height="46" rx="1.75" fill="{t["tertiary"]}"/>
 
     <text x="24" y="34" class="sans" font-size="16" font-weight="700" fill="{t["text"]}">Animated Contribution Snake</text>
-    <text x="24" y="53" class="sans" font-size="11.2" fill="{t["subtext"]}">Tokyo Night live contribution skyline snake — click to expand</text>
+    <text x="24" y="53" class="sans" font-size="11.2" fill="{t["subtext"]}">Tokyo Night live contribution skyline snake</text>
 
     <!-- Contribution Grid Track + Neon Snake -->
     <g>{''.join(cells)}</g>
     <path d="M 447 25 H 495 V 53 H 543 V 39 H 607" stroke="{t["tertiary"]}" stroke-opacity="0.22" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     <path class="snake-path" d="M 447 25 H 495 V 53 H 543 V 39 H 607" stroke="url(#snakeTrail_{mode})" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 
-    <rect x="646" y="26" width="104" height="24" rx="12" fill="{t["surface"]}" stroke="{t["pill_stroke"]}" stroke-width="1"/>
-    <text x="698" y="41.5" text-anchor="middle" class="mono" font-size="9.0" font-weight="600" letter-spacing="0.5" fill="{t["tertiary"]}">TOKYO NIGHT</text>
-    <polyline class="chev" points="766,35 772,42 778,35" stroke="{t["tertiary"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="676" y="26" width="104" height="24" rx="12" fill="{t["surface"]}" stroke="{t["pill_stroke"]}" stroke-width="1"/>
+    <text x="728" y="41.5" text-anchor="middle" class="mono" font-size="9.0" font-weight="600" letter-spacing="0.5" fill="{t["tertiary"]}">TOKYO NIGHT</text>
   </g>
 
   <rect x="0.5" y="0.5" width="803" height="75" rx="12" stroke="{t["border"]}" stroke-width="1"/>

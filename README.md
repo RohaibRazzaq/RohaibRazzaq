@@ -80,14 +80,14 @@
 
 <br />
 
-<details>
-<summary><picture>
+<div align="center">
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/drawer-oss-moon-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/drawer-oss-moon-light.svg" />
-  <img alt="More Open-Source &amp; Public Builds (8 projects) — click to expand" src="./assets/drawer-oss-moon-dark.svg" width="788" /></picture></summary>
+  <img alt="More Open-Source &amp; Public Builds (8 projects)" src="./assets/drawer-oss-moon-dark.svg" width="812" />
+</picture>
 
-<div align="center">
-<br />
+<br /><br />
 
 <a href="https://github.com/RohaibRazzaq/backlot/compare/main...RohaibRazzaq:backlot:confluence-comment-content-id"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/cards/oss-backlot-dark.svg" />
@@ -144,17 +144,15 @@
 </sub>
 </div>
 
-</details>
-
 <br />
 
-<details>
-<summary><picture>
+<div align="center">
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/drawer-private-cyber-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/drawer-private-cyber-light.svg" />
-  <img alt="More Private Production Systems (2 projects) — click to expand" src="./assets/drawer-private-cyber-dark.svg" width="788" /></picture></summary>
+  <img alt="More Private Production Systems (2 projects)" src="./assets/drawer-private-cyber-dark.svg" width="812" />
+</picture>
 
-<div align="center">
 <br />
 
 <picture>
@@ -163,8 +161,6 @@
   <img alt="More Private Production Systems: SaferWeb-Automation &amp; relay-Ai-automation-browser" src="./assets/drawer-private-scene-dark.svg" width="812" />
 </picture>
 </div>
-
-</details>
 
 <br />
 
@@ -224,13 +220,13 @@
 
 <br />
 
-<details>
-<summary><picture>
+<div align="center">
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/drawer-snake-neon-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/drawer-snake-neon-light.svg" />
-  <img alt="Animated Contribution Snake (Tokyo Night) — click to expand" src="./assets/drawer-snake-neon-dark.svg" width="788" /></picture></summary>
+  <img alt="Animated Contribution Snake (Tokyo Night)" src="./assets/drawer-snake-neon-dark.svg" width="812" />
+</picture>
 
-<div align="center">
 <br />
 
 <picture>
@@ -239,8 +235,6 @@
   <img alt="GitHub contribution snake animation (Tokyo Night)" src="https://raw.githubusercontent.com/RohaibRazzaq/RohaibRazzaq/output/github-contribution-grid-snake-dark.svg" width="100%" />
 </picture>
 </div>
-
-</details>
 
 <br /><br />
 
