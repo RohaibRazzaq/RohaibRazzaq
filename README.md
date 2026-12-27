@@ -139,7 +139,7 @@
 <sub>
   <b>Quick Links:</b>
   <!-- OSS_LINKS_START -->
-  <a href="https://github.com/pulls?q=is%3Apr+author%3ARohaibRazzaq+-user%3ARohaibRazzaq">All Public Upstream PRs</a>
+  <b>Active PRs:</b> <a href="https://github.com/chasefleming/elem-go/pull/196">elem-go</a>, <a href="https://github.com/SingularityX-Evolution/hybridbox/pull/45">hybridbox</a>
   <!-- OSS_LINKS_END -->
 </sub>
 </div>
