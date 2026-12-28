@@ -139,7 +139,7 @@
 <sub>
   <b>Quick Links:</b>
   <!-- OSS_LINKS_START -->
-  <b>Active PRs:</b> <a href="https://github.com/chasefleming/elem-go/pull/196">elem-go</a>, <a href="https://github.com/SingularityX-Evolution/hybridbox/pull/45">hybridbox</a>
+  <b>Merged:</b> <a href="https://github.com/chasefleming/elem-go/pull/196"><b>elem-go</b></a>, <a href="https://github.com/swarmauri/swarmauri-sdk/pull/6534"><b>swarmauri-sdk</b></a>, <a href="https://github.com/Under-Research-Labs/SNAGLINE/pull/1289"><b>SNAGLINE</b></a> · <b>Active PRs:</b> <a href="https://github.com/SingularityX-Evolution/hybridbox/pull/45">hybridbox</a>, <a href="https://github.com/AnupamKumar-1/Hoovik/pull/110">Hoovik</a>, <a href="https://github.com/mrinaalr/CaseLinker/pull/215">CaseLinker</a>, <a href="https://github.com/Satwik-P28/Atlas/pull/134">Atlas</a>, <a href="https://github.com/tenishai/daedalus/pull/371">daedalus</a> (<a href="https://github.com/pulls?q=is%3Apr+is%3Aopen+author%3ARohaibRazzaq+-user%3ARohaibRazzaq">+4 more</a>)
   <!-- OSS_LINKS_END -->
 </sub>
 </div>
